@@ -1,0 +1,117 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Front\FrontIndexController;
+use App\Http\Controllers\User\UserDashboardController;
+
+Route::get('/', [FrontIndexController::class, 'index'])->name('front.index');
+
+// Admin Group Routes
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/logout', [AdminController::class, 'logout'])->name('admin.logout');
+    Route::get('/admin/profile', [AdminController::class, 'profile'])->name('admin.profile');
+    Route::post('/admin/profile/update', [AdminController::class, 'ProfileUpdate'])->name('admin.profile.update');
+    Route::get('/admin/change/password', [AdminController::class, 'ChangePassword'])->name('admin.change.password');
+    Route::post('/admin/update/password', [AdminController::class, 'UpdatePassword'])->name('admin.update.password');
+});
+
+Route::get('/admin/login', [AdminController::class, 'login'])->name('admin.login');
+
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
+    Route::get('/user/logout', [UserDashboardController::class, 'userlogout'])->name('user.logout');
+    Route::get('/user/profile', [UserDashboardController::class, 'userprofile'])->name('user.profile');
+    Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
+    Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');
+});
+
+use App\Http\Controllers\Admin\CategoryController;
+
+Route::get('/category', [CategoryController::class, 'index'])
+    ->name('admin.category.index');
+
+Route::get('/category/create', [CategoryController::class, 'create'])
+    ->name('admin.category.create');
+
+Route::post('/category/store', [CategoryController::class, 'store'])
+    ->name('admin.category.store');
+
+Route::get('/category/edit/{id}', [CategoryController::class, 'edit'])
+    ->name('admin.category.edit');
+
+Route::post('/category/update/{id}', [CategoryController::class, 'update'])
+    ->name('admin.category.update');
+
+Route::delete('/category/delete/{id}', [CategoryController::class, 'destroy'])
+    ->name('admin.category.delete');
+
+
+    use App\Http\Controllers\Admin\SubcategoryController;
+
+Route::get('/subcategory', [SubcategoryController::class, 'index'])
+    ->name('admin.subcategory.index');
+
+Route::get('/subcategory/create', [SubcategoryController::class, 'create'])
+    ->name('admin.subcategory.create');
+
+Route::post('/subcategory/store', [SubcategoryController::class, 'store'])
+    ->name('admin.subcategory.store');
+
+Route::get('/subcategory/edit/{id}', [SubcategoryController::class, 'edit'])
+    ->name('admin.subcategory.edit');
+
+Route::post('/subcategory/update/{id}', [SubcategoryController::class, 'update'])
+    ->name('admin.subcategory.update');
+
+Route::delete('/subcategory/delete/{id}', [SubcategoryController::class, 'destroy'])
+    ->name('admin.subcategory.delete');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__ . '/auth.php';
