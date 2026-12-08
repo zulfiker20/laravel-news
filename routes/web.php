@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AllAdminController;
 use App\Http\Controllers\Front\FrontIndexController;
 use App\Http\Controllers\User\UserDashboardController;
 
@@ -16,6 +17,17 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/profile/update', [AdminController::class, 'ProfileUpdate'])->name('admin.profile.update');
     Route::get('/admin/change/password', [AdminController::class, 'ChangePassword'])->name('admin.change.password');
     Route::post('/admin/update/password', [AdminController::class, 'UpdatePassword'])->name('admin.update.password');
+
+    // all admin
+    Route::get('/admin/all', [AllAdminController::class, 'AllAdmin'])->name('admin.all');
+    Route::get('/admin/create', [AllAdminController::class, 'CreateAdmin'])->name('admin.create');
+    Route::post('/admin/store', [AllAdminController::class, 'StoreAdmin'])->name('admin.store');
+    Route::get('/admin/edit/{id}', [AllAdminController::class, 'EditAdmin'])->name('admin.edit');
+    Route::post('/admin/update/{id}', [AllAdminController::class, 'UpdateAdmin'])->name('admin.update');
+    Route::delete('/admin/delete/{id}', [AllAdminController::class, 'DeleteAdmin'])->name('admin.delete');
+
+    Route::get('/admin/inactive/{id}', [AllAdminController::class, 'InactiveAdmin'])->name('inactive.admin.user');
+    Route::get('/admin/active/{id}', [AllAdminController::class, 'ActiveAdmin'])->name('active.admin.user');
 });
 
 Route::get('/admin/login', [AdminController::class, 'login'])->name('admin.login');
@@ -49,7 +61,7 @@ Route::delete('/category/delete/{id}', [CategoryController::class, 'destroy'])
     ->name('admin.category.delete');
 
 
-    use App\Http\Controllers\Admin\SubcategoryController;
+use App\Http\Controllers\Admin\SubcategoryController;
 
 Route::get('/subcategory', [SubcategoryController::class, 'index'])
     ->name('admin.subcategory.index');

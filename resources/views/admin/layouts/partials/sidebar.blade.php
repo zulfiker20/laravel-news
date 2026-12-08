@@ -1,3 +1,10 @@
+@php
+    $id = Auth::user()->id;
+    $userid = App\Models\User::find($id);
+    $status = $userid->status;
+
+@endphp
+
 <div class="left-side-menu">
 
             <div class="h-100" data-simplebar>
@@ -50,30 +57,15 @@
                         <li>
                             <a href="#sidebarDashboards" data-bs-toggle="collapse">
                                 <i class="mdi mdi-view-dashboard-outline"></i>
-                                <span class="badge bg-success rounded-pill float-end">4</span>
                                 <span> Dashboards </span>
                             </a>
-                            <div class="collapse" id="sidebarDashboards">
-                                <ul class="nav-second-level">
-                                    <li>
-                                        <a href="index.html">Dashboard 1</a>
-                                    </li>
-                                    <li>
-                                        <a href="dashboard-2.html">Dashboard 2</a>
-                                    </li>
-                                    <li>
-                                        <a href="dashboard-3.html">Dashboard 3</a>
-                                    </li>
-                                    <li>
-                                        <a href="dashboard-4.html">Dashboard 4</a>
-                                    </li>
-                                </ul>
-                            </div>
+                            
                         </li>
 
                        
 
-                        <li class="menu-title mt-2">Components</li>
+                       @if ($status == 'active')
+                           <li class="menu-title mt-2">Components</li>
 
                         <li>
                             <a href="#sidebarBaseui" data-bs-toggle="collapse">
@@ -111,6 +103,27 @@
                                 </ul>
                             </div>
                         </li>
+                          <li>
+                            <a href="#sidebarBaseui" data-bs-toggle="collapse">
+                                <i class="mdi mdi-black-mesa"></i>
+                                <span> Admin </span>
+                                <span class="menu-arrow"></span>
+                            </a>
+                            <div class="collapse" id="sidebarBaseui">
+                                <ul class="nav-second-level">
+                                    <li>
+                                        <a href="{{ route('admin.all') }}">All Admins</a>
+                                    </li>
+                                    <li>
+                                        <a href="">Create Admin</a>
+                                    </li>
+                                    
+                                </ul>
+                            </div>
+                        </li> 
+                       @else
+                           
+                       @endif
 
                     </ul>
 

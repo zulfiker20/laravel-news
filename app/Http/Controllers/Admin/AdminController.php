@@ -20,7 +20,7 @@ class AdminController extends Controller
     {
         return view('admin.login.index');
     }
-    public function userlogout(Request $request): RedirectResponse
+    public function logout(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
         $request->session()->invalidate();

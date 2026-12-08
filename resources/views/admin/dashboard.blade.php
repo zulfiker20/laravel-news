@@ -1,9 +1,21 @@
 @extends('admin.layouts.app')
+@php
+    $id = Auth::user()->id;
+    $userid = App\Models\User::find($id);
+    $status = $userid->status;
+
+@endphp
 @section('content')
     <div class="content">
 
         <!-- Start Content-->
         <div class="container-fluid">
+            @if($status == 'active')
+  <h4>Admin Account Is <span class="text-danger">Active </span> </h4>
+@else
+<h4>Admin Account Is <span class="text-danger">InActive </span> </h4>
+<p class="text-danger"><b>Plz wait admin will check and approve your account</b></p>
+@endif
 
             <!-- start page title -->
             <div class="row">
