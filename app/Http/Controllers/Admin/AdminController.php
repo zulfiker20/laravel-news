@@ -20,7 +20,7 @@ class AdminController extends Controller
     {
         return view('admin.login.index');
     }
-    public function logout(Request $request): RedirectResponse
+    public function userlogout(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
         $request->session()->invalidate();
@@ -84,12 +84,12 @@ class AdminController extends Controller
         return redirect()->back()->with($notification);
     }
 
-     public function ChangePassword()
+    public function ChangePassword()
     {
         return view('admin.profile.change_password');
     }
 
-     public function UpdatePassword(Request $request)
+    public function UpdatePassword(Request $request)
     {
         // Validation 
         $request->validate([

@@ -23,8 +23,8 @@ Route::get('/admin/login', [AdminController::class, 'login'])->name('admin.login
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::get('/user/logout', [UserDashboardController::class, 'userlogout'])->name('user.logout');
-    Route::get('/user/profile', [UserDashboardController::class, 'userprofile'])->name('user.profile');
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
+    Route::get('/user/change/password', [UserDashboardController::class, 'ChangePassword'])->name('user.change.password');
     Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');
 });
 
