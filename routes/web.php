@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AllAdminController;
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Front\FrontIndexController;
 use App\Http\Controllers\User\UserDashboardController;
 
@@ -28,6 +29,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/inactive/{id}', [AllAdminController::class, 'InactiveAdmin'])->name('inactive.admin.user');
     Route::get('/admin/active/{id}', [AllAdminController::class, 'ActiveAdmin'])->name('active.admin.user');
+
+    // Banner Routes
+    Route::get('/admin/banner', [BannerController::class, 'AllBanners'])->name('admin.banner.index');
+    Route::post('/admin/banner/update/{id}', [BannerController::class, 'UpdateBanners'])->name('admin.banner.update');
 });
 
 Route::get('/admin/login', [AdminController::class, 'login'])->name('admin.login');
