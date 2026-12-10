@@ -135,6 +135,36 @@
                             </ul>
                         </div>
                     </li>
+                    <li>
+                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                            <i class="mdi mdi-black-mesa"></i>
+                            <span> video gallery </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarBaseui3">
+                            <ul class="nav-second-level">
+                                <li>
+                                    <a href="{{ route('admin.video_gallery.index') }}">All Video Galleries</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                            <i class="mdi mdi-black-mesa"></i>
+                            <span> Tv Setting </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarBaseui3">
+                            <ul class="nav-second-level">
+                                <li>
+                                    <a href="{{ route('admin.livetv.index') }}">All Tv Settings</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
                 @else
                 @endif
 

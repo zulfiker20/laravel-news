@@ -88,6 +88,35 @@ Route::delete('/subcategory/delete/{id}', [SubcategoryController::class, 'destro
 
 
 
+    // search
+    Route::post('/search', [FrontIndexController::class, 'SearchByDate'])->name('search');
+
+
+
+    use App\Http\Controllers\Admin\VideoController;
+
+Route::get('/video-galleries', [VideoController::class, 'index'])
+    ->name('admin.video_gallery.index');
+
+Route::get('/video-galleries/create', [VideoController::class, 'create'])
+    ->name('admin.video_gallery.create');
+
+Route::post('/video-galleries/store', [VideoController::class, 'store'])
+    ->name('admin.video_gallery.store');
+
+Route::get('/video-galleries/edit/{id}', [VideoController::class, 'edit'])
+    ->name('admin.video_gallery.edit');
+
+Route::post('/video-galleries/update/{id}', [VideoController::class, 'update'])
+    ->name('admin.video_gallery.update');
+
+Route::delete('/video-galleries/delete/{id}', [VideoController::class, 'destroy'])
+    ->name('admin.video_gallery.delete');
+
+ use App\Http\Controllers\Admin\LivetvController;
+ Route::get('/livetv', [LivetvController::class, 'index'])->name('admin.livetv.index');
+ Route::post('/livetv/update/{id}', [LivetvController::class, 'update'])->name('admin.livetv.update');
+
 
 
 

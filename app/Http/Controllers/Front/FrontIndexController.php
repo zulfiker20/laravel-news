@@ -5,13 +5,35 @@ namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Banner;
+use App\Models\Post;
+use DateTime;
+use App\Models\VideoGallery;
+use App\Models\Livetv;
 
 class FrontIndexController extends Controller
 {
     public function index()
     {
         $banner = Banner::findOrFail(1);
-        return view('front.index', compact('banner'));
-       
+        $livetv = Livetv::first();
+        $videoGalleries = VideoGallery::latest()->get();
+        return view('front.index', compact('banner', 'videoGalleries', 'livetv'));
+    }
+    public function SearchByDate(Request $request)
+    {
+        $request->validate([
+            'post_date' => 'required|date',
+        ]);
+
+        $date = new DateTime($request->post_date);
+        $formatDate = $date->format('d-m-Y');
+        $newnewspost = Post::orderBy('id', 'DESC')->limit(8)->get();
+        // $newspopular = Post::orderBy('view_count', 'DESC')->limit(8)->get();
+
+        $news = Post::where('post_date', $formatDate)
+            ->latest()
+            ->get();
+
+        return view('front.news.search_by_date', compact('news', 'formatDate', 'newnewspost',));
     }
 }

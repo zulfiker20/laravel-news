@@ -127,7 +127,7 @@
                         </div>
                         <div class="popup-wrpp">
                             <div class="live_image">
-                                <img width="700" height="400" src="assets/images/lazy.jpg"
+                                <img width="700" height="400" src="{{ asset($livetv->image) }}"
                                     class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt=""
                                     loading="lazy">
                                 <div data-mfp-src="#mymodal" class="live-icon modal-live"> <i class="las la-play"></i>
@@ -138,7 +138,7 @@
                                     aria-describedby="modal-contents">
                                     <div id="modal-contents">
                                         <div class="embed-responsive embed-responsive-16by9 embed-responsive-item">
-                                            <iframe class="" src=" " allowfullscreen="allowfullscreen"
+                                            <iframe class="" src="{{ $livetv->url }}" allowfullscreen="allowfullscreen"
                                                 width="100%" height="400px"></iframe>
                                         </div>
                                     </div>
@@ -149,9 +149,9 @@
                     <div class="themesBazar_widget">
                         <h3 style="margin-top:5px"> OLD NEWS </h3>
                     </div>
-                    <form class="wordpress-date" action=" " method="post">
-                        <input type="date" id="wordpress" placeholder="Select Date" autocomplete="off"
-                            value="" name="m" required="" class="hasDatepicker">
+                    <form class="wordpress-date" action="{{ route('search') }}" method="post">
+                        <input type="date" id="post_date" name="post_date" required placeholder="Select Date">
+                        @csrf
                         <input type="submit" value="Search">
                     </form>
                     <div class="recentPopular">
@@ -1913,61 +1913,21 @@
                             GALLERY </a></h2>
 
                     <div class="white-bg">
-                        <div class="secFive-smallItem">
+                        @foreach ($videoGalleries as $videoGallery)
+                            <div class="secFive-smallItem">
                             <div class="secFive-smallImg">
                                 <img src="assets/images/lazy.jpg">
-                                <a href="https://www.youtube.com/watch?v=z3ZM1TUNoUY" class="home-video-icon popup"><i
+                                <a href="{{ $videoGallery->url }}" class="home-video-icon popup"><i
                                         class="las la-video"></i></a>
                                 <h5 class="secFive_title2">
-                                    <a href="https://www.youtube.com/watch?v=z3ZM1TUNoUY" class="popup">
-                                        Pakistan set up Asia Cup final </a>
+                                    <a href="{{ $videoGallery->url }}" class="popup">
+                                        {{ $videoGallery->title }} </a>
                                 </h5>
                             </div>
                         </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <img src="assets/images/lazy.jpg">
-                                <a href="https://www.youtube.com/watch?v=XTUg53YVaqQ" class="home-video-icon popup"><i
-                                        class="las la-video"></i></a>
-                                <h5 class="secFive_title2">
-                                    <a href="https://www.youtube.com/watch?v=XTUg53YVaqQ" class="popup">
-                                        Pakistan set up Asia Cup final</a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <img src="assets/images/lazy.jpg">
-                                <a href="https://www.youtube.com/watch?v=qr3CeJJ_mkM" class="home-video-icon popup"><i
-                                        class="las la-video"></i></a>
-                                <h5 class="secFive_title2">
-                                    <a href="https://www.youtube.com/watch?v=qr3CeJJ_mkM" class="popup">
-                                        Pakistan set up Asia Cup final </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <img src="assets/images/lazy.jpg">
-                                <a href="https://www.youtube.com/watch?v=BU12aHPjoNo" class="home-video-icon popup"><i
-                                        class="las la-video"></i></a>
-                                <h5 class="secFive_title2">
-                                    <a href="https://www.youtube.com/watch?v=BU12aHPjoNo" class="popup">
-                                        Pakistan set up Asia Cup final </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <img src="assets/images/lazy.jpg">
-                                <a href="https://www.youtube.com/watch?v=TH0kuBADgSI" class="home-video-icon popup"><i
-                                        class="las la-video"></i></a>
-                                <h5 class="secFive_title2">
-                                    <a href="https://www.youtube.com/watch?v=TH0kuBADgSI" class="popup">
-                                        Pakistan set up Asia Cup final </a>
-                                </h5>
-                            </div>
-                        </div>
+                        @endforeach
+                        
+                       
                     </div>
                 </div>
             </div>
