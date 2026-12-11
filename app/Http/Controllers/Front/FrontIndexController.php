@@ -10,6 +10,7 @@ use DateTime;
 use App\Models\VideoGallery;
 use App\Models\Livetv;
 
+
 class FrontIndexController extends Controller
 {
     public function index()
@@ -17,7 +18,8 @@ class FrontIndexController extends Controller
         $banner = Banner::findOrFail(1);
         $livetv = Livetv::first();
         $videoGalleries = VideoGallery::latest()->get();
-        return view('front.index', compact('banner', 'videoGalleries', 'livetv'));
+
+        return view('front.index', compact('banner', 'videoGalleries', 'livetv',));
     }
     public function SearchByDate(Request $request)
     {
@@ -35,5 +37,17 @@ class FrontIndexController extends Controller
             ->get();
 
         return view('front.news.search_by_date', compact('news', 'formatDate', 'newnewspost',));
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->search;
+
+        $posts = Post::where('title', 'LIKE', "%{$search}%")
+            ->where('status', 1)
+            ->latest()
+            ->paginate(10);
+
+        return view('front.posts.search', compact('posts', 'search'));
     }
 }

@@ -90,6 +90,7 @@ Route::delete('/subcategory/delete/{id}', [SubcategoryController::class, 'destro
 
     // search
     Route::post('/search', [FrontIndexController::class, 'SearchByDate'])->name('search');
+    Route::post('post/search', [FrontIndexController::class, 'search'])->name('post.search');
 
 
 
@@ -116,6 +117,10 @@ Route::delete('/video-galleries/delete/{id}', [VideoController::class, 'destroy'
  use App\Http\Controllers\Admin\LivetvController;
  Route::get('/livetv', [LivetvController::class, 'index'])->name('admin.livetv.index');
  Route::post('/livetv/update/{id}', [LivetvController::class, 'update'])->name('admin.livetv.update');
+
+  use App\Http\Controllers\Admin\SeoController;
+ Route::get('/seo/setting', [SeoController::class, 'index'])->name('admin.seo.index');
+ Route::post('/seo/setting/update/{id}', [SeoController::class, 'update'])->name('admin.seo.update');
 
 
 

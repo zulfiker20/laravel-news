@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-
+@php
+    $seo = App\Models\SeoSetting::find(1);
+@endphp
 <html lang="en-US">
 
 <head>
@@ -10,11 +12,13 @@
 
     <title>Easy News | Online New Portal </title>
 
+    <meta name="title" content="{{ $seo->meta_title }}">
+    <meta name="author" content="{{ $seo->meta_author }}">
+
     <link rel="shortcut icon" href="assets/images/favicon.gif" type="image/x-icon">
 
-
-    <meta name="keywords" content="online newspaper, bangla news, news, bangla, newsportal">
-    <meta name="description" content="Popular News Paper of Bangladesh">
+    <meta name="keywords" content="{{ $seo->meta_keyword }}">
+    <meta name="description" content="{{ $seo->meta_description }}">
 
     <link rel="stylesheet" href="{{ asset('front/assets/css/line-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('front/assets/css/headstyle.css') }}">
@@ -79,9 +83,9 @@
         @include('front.layouts.partials.header')
 
 
-       
 
-       
+
+
         <div class="main-section" style="overflow: hidden;">
 
             {{-- content --}}

@@ -165,6 +165,21 @@
                             </ul>
                         </div>
                     </li>
+                     <li>
+                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                            <i class="mdi mdi-black-mesa"></i>
+                            <span> Seo Setting </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarBaseui3">
+                            <ul class="nav-second-level">
+                                <li>
+                                    <a href="{{ route('admin.seo.index') }}">All Seo Settings</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
                 @else
                 @endif
 
