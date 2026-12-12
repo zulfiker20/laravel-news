@@ -87,6 +87,27 @@ Route::delete('/subcategory/delete/{id}', [SubcategoryController::class, 'destro
     ->name('admin.subcategory.delete');
 
 
+    use App\Http\Controllers\Admin\MultiImageController;
+
+Route::get('/multi-images', [MultiImageController::class, 'index'])
+    ->name('admin.multi_image.index');
+
+Route::get('/multi-images/create', [MultiImageController::class, 'create'])
+    ->name('admin.multi_image.create');
+
+Route::post('/multi-images/store', [MultiImageController::class, 'store'])
+    ->name('admin.multi_image.store');
+
+Route::get('/multi-images/edit/{id}', [MultiImageController::class, 'edit'])
+    ->name('admin.multi_image.edit');
+
+Route::post('/multi-images/update/{id}', [MultiImageController::class, 'update'])
+    ->name('admin.multi_image.update');
+
+Route::delete('/multi-images/delete/{id}', [MultiImageController::class, 'destroy'])
+    ->name('admin.multi_image.delete');
+
+
 
     // search
     Route::post('/search', [FrontIndexController::class, 'SearchByDate'])->name('search');
