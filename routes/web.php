@@ -144,6 +144,10 @@ Route::delete('/video-galleries/delete/{id}', [VideoController::class, 'destroy'
  Route::post('/seo/setting/update/{id}', [SeoController::class, 'update'])->name('admin.seo.update');
 
 
+ use App\Http\Controllers\Admin\PostController;
+ Route::get('/posts/{slug}', [PostController::class, 'postsDetails'])->name('posts.details');
+
+
 
 
 

@@ -103,7 +103,7 @@
                                                 <a href=" "><img class="lazyload" src="{{ asset($news->image) }}"></a>
                                             </div>
                                             <h4 class="secOne-title2">
-                                                <a href=" "> {{ $news->title }} </a>
+                                                <a href="{{ route('posts.details', $news->slug) }}"> {{ $news->title }} </a>
                                             </h4>
                                         </div>
                                         <div class="cat-meta">
