@@ -146,6 +146,16 @@ Route::delete('/video-galleries/delete/{id}', [VideoController::class, 'destroy'
 
  use App\Http\Controllers\Admin\PostController;
  Route::get('/posts/{slug}', [PostController::class, 'postsDetails'])->name('posts.details');
+ Route::get('/reporter/{id}', [PostController::class, 'ReporterNews'])->name('reporter.all.news');
+
+
+ use App\Http\Controllers\Front\ReviewController;
+ Route::post('/review/store/{post_id}', [ReviewController::class, 'StoreReview'])->name('store.review');
+//  Route::get('/review/pending', [ReviewController::class, 'PendingReview'])->name('pending.review');
+//  Route::get('/review/approve/{id}', [ReviewController::class, 'ApproveReview'])->name('approve.review');
+//  Route::get('/review/published', [ReviewController::class, 'PublishedReview'])->name('published.review');
+//  Route::get('/review/delete/{id}', [ReviewController::class, 'DeleteReview'])->name('delete.review');
+
 
 
 

@@ -33,7 +33,8 @@
                         </div>
                         <div class="col-lg-11 col-md-10">
                             <div class="reportar-title">
-                                <h4> <a href=" "> {{ $posts->user->name }} </a> </h4>
+                                <h4> <a href="{{ route('reporter.all.news', $posts->user_id) }}"> {{ $posts->user->name }}
+                                    </a> </h4>
                             </div>
                             <div class="viwe-count">
                                 <ul>
@@ -101,50 +102,53 @@
                         </a>
                     </div>
 
-                    <div class="author2">
-                        <div class="author-content2">
-                            <h6 class="author-caption2">
-                                <span> COMMENTS </span>
-                            </h6>
-                            <div class="author-image2">
-                                <img alt="" src="assets/images/lazy.jpg
-" class="avatar avatar-96 photo"
-                                    height="96" width="96" loading="lazy">
-                            </div>
-                            <div class="authorContent">
-                                <h1 class="author-name2">
-                                    <a href=" "> Jack MA </a>
-                                </h1>
-                                <div class="author-details">It will take the Queen's coffin on a final journey
-                                    through London and on to Windsor Castle for a second service</div>
-                            </div>
+                   
+                        @foreach ($reviews as $review)
+                        @if ($review->status == 0)
+                            
+                        @else
+                            <div class="author2">
+                                <div class="author-content2">
+                                    <h6 class="author-caption2">
+                                        <span>Comment</span>
+                                    </h6>
+                                    <div class="author-image2">
+                                        <img alt="" src="{{ asset('front/assets/images/lazy.jpg') }}"
+                                            class="avatar avatar-96 photo" height="96" width="96" loading="lazy">
+                                    </div>
+                                    <div class="authorContent">
+                                        <h1 class="author-name2">
+                                            <a href=" "> {{ $review->user->name }} </a>
+                                        </h1>
+                                       
+                                        <div class="author-date2">
+                                            {{ Carbon\Carbon::parse($review->created_at)->diffForHumans() }}
+                                        </div>
+                                        <div class="author-details">
+                                            <p>{{ $review->comment }}</p>
+                                        </div>
+                                    </div>
 
-                        </div>
-                    </div>
+                                </div>
+                            </div> 
+                        @endif
+                            
+                        @endforeach
+                    
+
+
 
 
                     <hr>
-
-                    <form action=" " method="post" class="wpcf7-form init" enctype="multipart/form-data"
-                        novalidate="novalidate" data-status="init">
+                    {{-- @guest
+    @else  
+@endguest --}}
+                    <form action="{{ route('store.review', $posts->id) }}" method="post">
+                        @csrf
                         <div style="display: none;">
 
                         </div>
                         <div class="main_section">
-                            <div class="row">
-                                <div class="col-md-12 col-sm-12">
-                                    <div class="contact-title ">
-                                        Subject *
-                                    </div>
-                                    <div class="contact-form">
-                                        <span class="wpcf7-form-control-wrap sub_title"><input type="text"
-                                                name="sub_title" value="" size="40"
-                                                class="wpcf7-form-control wpcf7-text" aria-invalid="false"
-                                                placeholder="News Sub Title"></span>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="contact-title">
@@ -152,16 +156,13 @@
                                     </div>
                                     <div class="contact-form">
                                         <span class="wpcf7-form-control-wrap news_details">
-                                            <textarea name="news_details" cols="20" rows="5"
+                                            <textarea name="comment" cols="20" rows="5"
                                                 class="wpcf7-form-control wpcf7-textarea wpcf7-validates-as-required" aria-required="true" aria-invalid="false"
                                                 placeholder="News Details...."></textarea>
                                         </span>
                                     </div>
                                 </div>
                             </div>
-
-
-
                         </div>
 
                         <div class="row">
@@ -188,7 +189,8 @@
                             <div class="themesBazar-3 themesBazar-m2">
                                 <div class="related-wrpp">
                                     <div class="related-image">
-                                        <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                        <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
+                                                src="assets/images/lazy.jpg"></a>
                                     </div>
                                     <h4 class="related-title">
                                         <a href="{{ route('posts.details', $post->slug) }}">{{ $post->title }}</a>
@@ -238,10 +240,14 @@
                                     @foreach ($newnewspost as $key => $post)
                                         <div class="archive-tabWrpp archiveTab-border">
                                             <div class="archiveTab-image ">
-                                                <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                                <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
+                                                        src="assets/images/lazy.jpg"></a>
                                             </div>
-                                            <a href="{{ route('posts.details', $post->slug) }}" class="archiveTab-icon2"><i class="la la-play"></i></a>
-                                            <h4 class="archiveTab_hadding"><a href="{{ route('posts.details', $post->slug) }}"> {{ $post->title }} </a>
+                                            <a href="{{ route('posts.details', $post->slug) }}"
+                                                class="archiveTab-icon2"><i class="la la-play"></i></a>
+                                            <h4 class="archiveTab_hadding"><a
+                                                    href="{{ route('posts.details', $post->slug) }}"> {{ $post->title }}
+                                                </a>
                                             </h4>
                                             <div class="archive-conut">
                                                 {{ $key + 1 }}
@@ -258,10 +264,14 @@
                                     @foreach ($newspopular as $key => $post)
                                         <div class="archive-tabWrpp archiveTab-border">
                                             <div class="archiveTab-image ">
-                                                <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                                <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
+                                                        src="assets/images/lazy.jpg"></a>
                                             </div>
-                                            <a href="{{ route('posts.details', $post->slug) }}" class="archiveTab-icon2"><i class="la la-play"></i></a>
-                                            <h4 class="archiveTab_hadding"><a href="{{ route('posts.details', $post->slug) }}"> {{ $post->title }} </a>
+                                            <a href="{{ route('posts.details', $post->slug) }}"
+                                                class="archiveTab-icon2"><i class="la la-play"></i></a>
+                                            <h4 class="archiveTab_hadding"><a
+                                                    href="{{ route('posts.details', $post->slug) }}"> {{ $post->title }}
+                                                </a>
                                             </h4>
                                             <div class="archive-conut">
                                                 {{ $key + 1 }}
