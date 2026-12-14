@@ -64,6 +64,21 @@
 
 
                 @if ($status == 'active')
+                 <li>
+                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                            <i class="mdi mdi-black-mesa"></i>
+                            <span> Post Setting </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarBaseui3">
+                            <ul class="nav-second-level">
+                                <li>
+                                    <a href="{{ route('post.index') }}">All POST Settings</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
                     <li class="menu-title mt-2">Components</li>
 
                     <li>
