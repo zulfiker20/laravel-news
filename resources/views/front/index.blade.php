@@ -103,12 +103,13 @@
                                                 <a href=" "><img class="lazyload" src="{{ asset($news->image) }}"></a>
                                             </div>
                                             <h4 class="secOne-title2">
-                                                <a href="{{ route('posts.details', $news->slug) }}"> {{ $news->title }} </a>
+                                                <a href="{{ route('posts.details', $news->slug) }}"> {{ $news->title }}
+                                                </a>
                                             </h4>
                                         </div>
                                         <div class="cat-meta">
                                             <a href=" "> <i class="lar la-newspaper"></i>
-                                                {{ $news->post_date }}
+                                                {{ \Carbon\Carbon::parse($news->post_date)->format('d-m-Y') }}
                                             </a>
                                         </div>
                                     </div>
@@ -138,8 +139,8 @@
                                     aria-describedby="modal-contents">
                                     <div id="modal-contents">
                                         <div class="embed-responsive embed-responsive-16by9 embed-responsive-item">
-                                            <iframe class="" src="{{ $livetv->url }}" allowfullscreen="allowfullscreen"
-                                                width="100%" height="400px"></iframe>
+                                            <iframe class="" src="{{ $livetv->url }}"
+                                                allowfullscreen="allowfullscreen" width="100%" height="400px"></iframe>
                                         </div>
                                     </div>
                                 </div>
@@ -150,8 +151,9 @@
                         <h3 style="margin-top:5px"> OLD NEWS </h3>
                     </div>
                     <form class="wordpress-date" action="{{ route('search') }}" method="post">
-                        <input type="date" id="post_date" name="post_date" required placeholder="Select Date">
                         @csrf
+                        <input type="date" id="post_date" name="post_date" required placeholder="Select Date">
+
                         <input type="submit" value="Search">
                     </form>
                     <div class="recentPopular">
@@ -379,6 +381,9 @@
                     <div class="col-lg-12 col-md-12">
                         <div class="themesBazar_cat6">
                             <ul class="nav nav-pills" id="categori-tab" role="tablist">
+                                @php
+                                    $categories = App\Models\Category::limit(8)->get();
+                                @endphp
                                 <li class="nav-item" role="presentation">
                                     <div class="nav-link active" id="categori-tab1" data-bs-toggle="pill"
                                         data-bs-target="#Info-tabs1" role="tab" aria-controls="Info-tabs1"
@@ -386,25 +391,17 @@
                                         ALL
                                     </div>
                                 </li>
-                                <li class="nav-item" role="presentation">
-                                    <div class="nav-link" id="categori-tab2" data-bs-toggle="pill"
-                                        data-bs-target="#Info-tabs2" role="tab" aria-controls="Info-tabs2"
-                                        aria-selected="false">
-                                        NATIONAL </div>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <div class="nav-link" id="categori-tab3" data-bs-toggle="pill"
-                                        data-bs-target="#Info-tabs3" role="tab" aria-controls="Info-tabs3"
-                                        aria-selected="false">
-                                        POLITICS
-                                    </div>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <div class="nav-link" id="categori-tab4" data-bs-toggle="pill"
-                                        data-bs-target="#Info-tabs4" role="tab" aria-controls="Info-tabs4"
-                                        aria-selected="false">
-                                        SPORTS </div>
-                                </li>
+                                @foreach ($categories as $category)
+                                    <li class="nav-item" role="presentation">
+                                        <div class="nav-link" id="categori-tab2" data-bs-toggle="pill"
+                                            href="#category{{ $category->id }}" role="tab"
+                                            aria-controls="Info-tabs2" aria-selected="false">
+                                            {{ $category->category_name }}
+                                        </div>
+                                    </li>
+                                @endforeach
+
+
                                 <span class="themeBazar6"></span>
                             </ul>
                         </div>
@@ -412,341 +409,70 @@
                         <div class="tab-content" id="pills-tabContent">
                             <div class="tab-pane fade active show" id="Info-tabs1" role="tabpanel"
                                 aria-labelledby="categori-tab1 ">
-                                <div class="row">
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
+                                @php
 
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                                <a href=" " class="mediam-icon"><i class="la la-play"></i></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                                <a href=" " class="mediam-icon"><i class="la la-play"></i></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="Info-tabs2" role="tabpanel" aria-labelledby="categori-tab2">
-                                <div class="row">
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
+                                    $news = App\Models\Post::where('status', 1)
 
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">Coaching centers to stay closed during SSC
-                                                    exams </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="Info-tabs3" role="tabpanel" aria-labelledby="categori-tab3">
+                                        ->limit(8)
+                                        ->get();
+                                @endphp
                                 <div class="row">
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                    @foreach ($news as $new)
+                                        <div class="themesBazar-4 themesBazar-m2">
+                                            <div class="sec-two-wrpp">
+                                                <div class="section-two-image">
+
+                                                    <a href=" "><img class="lazyload"
+                                                            src="assets/images/lazy.jpg"></a>
+                                                </div>
+                                                <h5 class="sec-two-title">
+                                                    <a href=" ">{{ $new->title }}</a>
+                                                </h5>
                                             </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
                                         </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
+                                    @endforeach
+
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="Info-tabs4" role="tabpanel" aria-labelledby="categori-tab4">
-                                <div class="row">
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+
+                            @foreach ($categories as $category)
+                                <div class="tab-pane fade" id="category{{ $category->id }}" role="tabpanel"
+                                    aria-labelledby="categori-tab2">
+
+                                    @php
+                                        $catwisePost = App\Models\Post::where('category_id', $category->id)
+                                            ->orderBy('id', 'DESC')
+                                            ->get();
+                                    @endphp
+
+                                    <div class="row">
+                                        @forelse ($catwisePost as $post)
+                                            <div class="themesBazar-4 themesBazar-m2">
+                                                <div class="sec-two-wrpp">
+
+                                                    <div class="section-two-image">
+                                                        <a href=" "><img class="lazyload"
+                                                            src="assets/images/lazy.jpg"></a>
+                                                    </div>
+
+                                                    <h5 class="sec-two-title">
+                                                        <a href="{{ url('post/' . $post->id) }}">
+                                                            {{ $post->title }}
+                                                        </a>
+                                                    </h5>
+
+                                                </div>
                                             </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                                <a href=" " class="mediam-icon"><i class="la la-play"></i></a>
+
+                                        @empty
+                                            <div class="col-12">
+                                                <p>এই ক্যাটাগরিতে কোনো পোস্ট পাওয়া যায়নি।</p>
                                             </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                                <a href=" " class="mediam-icon"><i class="la la-play"></i></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="themesBazar-4 themesBazar-m2">
-                                        <div class="sec-two-wrpp">
-                                            <div class="section-two-image">
-                                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            </div>
-                                            <h5 class="sec-two-title">
-                                                <a href=" ">NU Master's admission begins on Monday </a>
-                                            </h5>
-                                        </div>
+                                        @endforelse
                                     </div>
                                 </div>
-                            </div>
+                            @endforeach
+
                         </div>
                     </div>
                 </div>
@@ -1915,19 +1641,19 @@
                     <div class="white-bg">
                         @foreach ($videoGalleries as $videoGallery)
                             <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <img src="assets/images/lazy.jpg">
-                                <a href="{{ $videoGallery->url }}" class="home-video-icon popup"><i
-                                        class="las la-video"></i></a>
-                                <h5 class="secFive_title2">
-                                    <a href="{{ $videoGallery->url }}" class="popup">
-                                        {{ $videoGallery->title }} </a>
-                                </h5>
+                                <div class="secFive-smallImg">
+                                    <img src="assets/images/lazy.jpg">
+                                    <a href="{{ $videoGallery->url }}" class="home-video-icon popup"><i
+                                            class="las la-video"></i></a>
+                                    <h5 class="secFive_title2">
+                                        <a href="{{ $videoGallery->url }}" class="popup">
+                                            {{ $videoGallery->title }} </a>
+                                    </h5>
+                                </div>
                             </div>
-                        </div>
                         @endforeach
-                        
-                       
+
+
                     </div>
                 </div>
             </div>

@@ -21,22 +21,49 @@ class FrontIndexController extends Controller
 
         return view('front.index', compact('banner', 'videoGalleries', 'livetv',));
     }
+    // public function SearchByDate(Request $request)
+    // {
+    //     $request->validate([
+    //         'post_date' => 'required|date',
+    //     ]);
+
+    //     $date = new DateTime($request->post_date);
+    //     $formatDate = $date->format('d-m-Y');
+    //     $newnewspost = Post::orderBy('id', 'DESC')->limit(8)->get();
+    //     // $newspopular = Post::orderBy('view_count', 'DESC')->limit(8)->get();
+
+    //     $news = Post::where('post_date', $formatDate)
+    //         ->latest()
+    //         ->get();
+
+    //     return view('front.news.search_by_date', compact('news', 'formatDate', 'newnewspost',));
+    // }
     public function SearchByDate(Request $request)
     {
         $request->validate([
             'post_date' => 'required|date',
         ]);
 
-        $date = new DateTime($request->post_date);
-        $formatDate = $date->format('d-m-Y');
-        $newnewspost = Post::orderBy('id', 'DESC')->limit(8)->get();
-        // $newspopular = Post::orderBy('view_count', 'DESC')->limit(8)->get();
+        // Input date: 2026-12-04
+        $date = $request->post_date;
 
-        $news = Post::where('post_date', $formatDate)
-            ->latest()
+        // Display date: 04-12-2026
+        $formatDate = \Carbon\Carbon::parse($date)->format('d-m-Y');
+
+        $newnewspost = Post::orderBy('id', 'DESC')
+            ->limit(8)
             ->get();
 
-        return view('front.news.search_by_date', compact('news', 'formatDate', 'newnewspost',));
+        // Search news by date
+        $news = Post::whereDate('post_date', $date)
+            ->latest()
+            ->paginate(8);
+
+        return view('front.news.search_by_date', compact(
+            'news',
+            'formatDate',
+            'newnewspost'
+        ));
     }
 
     public function search(Request $request)
