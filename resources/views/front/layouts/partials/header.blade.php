@@ -14,7 +14,7 @@
               </div>
               <div class="col-lg-4 col-md-4">
                   <form class="header-search" action="{{ route('post.search') }}" method="post">
-                        @csrf
+                      @csrf
                       <input type="text" name="search" placeholder="Search Here" value="{{ request('search') }}">
                       <button type="submit" value="Search"> <i class="las la-search"></i> </button>
                   </form>
@@ -92,7 +92,7 @@
                           @foreach ($categories as $category)
                               <li id="menu-item-291"
                                   class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-291 has-sub">
-                                  <a href=" ">{{ $category->category_name }}</a>
+                                  <a href="{{ route('category.post', $category->category_slug) }}">{{ $category->category_name }}</a>
                                   <ul class="sub-menu">
                                       @php
                                           $subcategories = App\Models\Subcategory::where('category_id', $category->id)
@@ -143,15 +143,15 @@
                                           ->get();
                                   @endphp
                                   @foreach ($breaking_news as $news)
-                                       <a href=" ">
-                                      <img src="assets/images/favicon.gif" alt="Logo" title="Logo" width="30px"
-                                          height="auto">
-                                      {{ $news->title }}
+                                      <a href=" ">
+                                          <img src="assets/images/favicon.gif" alt="Logo" title="Logo"
+                                              width="30px" height="auto">
+                                          {{ $news->title }}
                                       </a>
                                   @endforeach
-                                      
-                               
-                                 
+
+
+
 
                               </marquee>
                           </div>

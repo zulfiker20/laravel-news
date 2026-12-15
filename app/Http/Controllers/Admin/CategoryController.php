@@ -80,4 +80,5 @@ class CategoryController extends Controller
             ->route('admin.category.index')
             ->with('success', 'Category deleted successfully.');
     }
+    
 }
