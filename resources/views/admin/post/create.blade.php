@@ -1,5 +1,10 @@
 @extends('admin.layouts.app')
 
+@push('css')
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css">
+@endpush
+
 @section('content')
 
 <div class="page-content">
@@ -176,6 +181,7 @@
 
                                 <input type="text"
                                     name="tags"
+                                    data-role="tagsinput"
                                     value="{{ old('tags') }}"
                                     class="form-control"
                                     placeholder="Enter Tags">
@@ -347,5 +353,18 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#tags').tagsinput({
+            trimValue: true,
+            confirmKeys: [13, 44],
+            maxTags: 10
+        });
+    });
+</script>
+@endpush
+
 
 @endsection

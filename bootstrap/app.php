@@ -12,9 +12,21 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'role' => \App\Http\Middleware\RoleMiddleware::class,
-        ]);
+        $middleware->redirectUsersTo(function ($request) {
+
+            if (auth()->check()) {
+
+                if (auth()->user()->role === 'admin') {
+                    return route('admin.dashboard');
+                }
+
+                if (auth()->user()->role === 'user') {
+                    return route('user.dashboard');
+                }
+            }
+
+            return route('login');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

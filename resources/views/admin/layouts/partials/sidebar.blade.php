@@ -64,13 +64,13 @@
 
 
                 @if ($status == 'active')
-                 <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                    <li>
+                        <a href="#sidebarpost" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Post Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarpost">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('post.index') }}">All POST Settings</a>
@@ -82,12 +82,12 @@
                     <li class="menu-title mt-2">Components</li>
 
                     <li>
-                        <a href="#sidebarBaseui1" data-bs-toggle="collapse">
+                        <a href="#sidebarCategory" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Category </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui1">
+                        <div class="collapse" id="sidebarCategory">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.category.index') }}">All Categories</a>
@@ -100,12 +100,12 @@
                         </div>
                     </li>
                     <li>
-                        <a href="#sidebarBaseui2" data-bs-toggle="collapse">
+                        <a href="#sidebarSubcategory" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Subcategory </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui2">
+                        <div class="collapse" id="sidebarSubcategory">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.subcategory.index') }}">All Subcategories</a>
@@ -118,12 +118,12 @@
                         </div>
                     </li>
                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                        <a href="#sidebarAdmin" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Admin </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarAdmin">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.all') }}">All Admins</a>
@@ -136,12 +136,12 @@
                         </div>
                     </li>
                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                        <a href="#sidebarBanner" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Banner </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarBanner">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.banner.index') }}">All Banners</a>
@@ -151,12 +151,12 @@
                         </div>
                     </li>
                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                        <a href="#sidebarvideo" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> video gallery </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarvideo">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.video_gallery.index') }}">All Video Galleries</a>
@@ -166,12 +166,12 @@
                         </div>
                     </li>
                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                        <a href="#sidebarTv" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Tv Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarTv">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.livetv.index') }}">All Tv Settings</a>
@@ -180,13 +180,31 @@
                             </ul>
                         </div>
                     </li>
-                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                    <li>
+                        <a href="#sidebarReview" data-bs-toggle="collapse">
+                            <i class="mdi mdi-black-mesa"></i>
+                            <span> Review Setting </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarReview">
+                            <ul class="nav-second-level">
+                                <li>
+                                    <a href="{{ route('pending.review') }}">Pending</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('published.review') }}">Approve</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#sidebarSeo" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Seo Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarSeo">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.seo.index') }}">All Seo Settings</a>
@@ -195,13 +213,13 @@
                             </ul>
                         </div>
                     </li>
-                     <li>
-                        <a href="#sidebarBaseui3" data-bs-toggle="collapse">
+                    <li>
+                        <a href="#sidebarPhoto" data-bs-toggle="collapse">
                             <i class="mdi mdi-black-mesa"></i>
                             <span> Photo Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarBaseui3">
+                        <div class="collapse" id="sidebarPhoto">
                             <ul class="nav-second-level">
                                 <li>
                                     <a href="{{ route('admin.multi_image.index') }}">All Photo Settings</a>

@@ -1,5 +1,5 @@
 @extends('front.layouts.app')
-
+@section('title', 'Category')
 @section('content')
 
 <div class="container">

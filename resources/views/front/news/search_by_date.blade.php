@@ -1,4 +1,5 @@
 @extends('front.layouts.app')
+
 @section('content')
     <div class="archive-page1">
         <div class="container">
