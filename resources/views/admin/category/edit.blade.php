@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+@section('title', 'Edit Category')
 @section('content')
     <div class="page-content">
         <div class="container-fluid">

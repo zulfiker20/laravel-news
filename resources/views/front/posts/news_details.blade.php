@@ -1,4 +1,5 @@
 @extends('front.layouts.app')
+@section('title', 'Post Detail')
 @section('content')
     <section class="single-page">
         <div class="container">

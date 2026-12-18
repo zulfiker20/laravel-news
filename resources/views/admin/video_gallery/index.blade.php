@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-
+@section('title', 'All Video Gallery')
 
 @section('content')
 <div class="page-content">

@@ -38,12 +38,13 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::post('/admin/banner/update/{id}', [BannerController::class, 'UpdateBanners'])->name('admin.banner.update');
 });
 
-Route::get('/admin/login', [AdminController::class, 'login'])->middleware('guest')->name('admin.login');
+
 
 
 
 Route::middleware(['auth', IsUser::class])->group(function () {
     Route::get('user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
+     Route::post('/user/login', [UserDashboardController::class, 'UserLogin'])->name('user.login.submit');
     Route::get('/user/logout', [UserDashboardController::class, 'userlogout'])->name('user.logout');
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
     Route::get('/user/change/password', [UserDashboardController::class, 'ChangePassword'])->name('user.change.password');

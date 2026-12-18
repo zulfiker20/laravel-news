@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+@section('title', 'Create Sub-category')
 @section('content')
     <div class="page-content">
         <div class="container-fluid">

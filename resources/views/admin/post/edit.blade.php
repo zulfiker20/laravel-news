@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-
+@section('title', 'Edit Post')
 @section('content')
 
 <div class="page-content">

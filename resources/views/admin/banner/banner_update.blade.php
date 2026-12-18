@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+@section('title', 'banner update')
 @section('content')
     <div class="content">
 

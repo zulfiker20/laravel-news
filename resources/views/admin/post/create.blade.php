@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-
+@section('title', 'Create Post')
 @push('css')
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css">

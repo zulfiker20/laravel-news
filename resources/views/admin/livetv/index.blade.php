@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+@section('title', 'Update Live Tv')
 @section('content')
     <div class="content">
 

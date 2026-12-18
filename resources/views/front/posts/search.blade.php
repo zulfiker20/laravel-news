@@ -1,4 +1,5 @@
 @extends('front.layouts.app')
+@section('title', 'Search Page')
 @section('content')
     @foreach ($posts as $item)
         <div class="archive1-custom-col-3">

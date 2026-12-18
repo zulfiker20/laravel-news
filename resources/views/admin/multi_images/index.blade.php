@@ -1,6 +1,6 @@
 
 @extends('admin.layouts.app')
-
+@section('title', 'All Multiple Images')
 @section('content')
 
 <div class="page-content">

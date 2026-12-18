@@ -54,7 +54,7 @@
                 <li class="menu-title">Navigation</li>
 
                 <li>
-                    <a href="#sidebarDashboards" data-bs-toggle="collapse">
+                    <a href="{{route('admin.dashboard')}}">
                         <i class="mdi mdi-view-dashboard-outline"></i>
                         <span> Dashboards </span>
                     </a>
@@ -66,7 +66,7 @@
                 @if ($status == 'active')
                     <li>
                         <a href="#sidebarpost" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-file-text"></i>
                             <span> Post Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -83,7 +83,7 @@
 
                     <li>
                         <a href="#sidebarCategory" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-list-alt"></i>
                             <span> Category </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -101,7 +101,7 @@
                     </li>
                     <li>
                         <a href="#sidebarSubcategory" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-sitemap"></i>
                             <span> Subcategory </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -119,7 +119,7 @@
                     </li>
                     <li>
                         <a href="#sidebarAdmin" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-user"></i>
                             <span> Admin </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -137,7 +137,7 @@
                     </li>
                     <li>
                         <a href="#sidebarBanner" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-picture-o"></i>
                             <span> Banner </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -152,7 +152,7 @@
                     </li>
                     <li>
                         <a href="#sidebarvideo" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-video-camera"></i>
                             <span> video gallery </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -167,7 +167,7 @@
                     </li>
                     <li>
                         <a href="#sidebarTv" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-television"></i>
                             <span> Tv Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -182,7 +182,7 @@
                     </li>
                     <li>
                         <a href="#sidebarReview" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-comments"></i>
                             <span> Review Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -200,7 +200,7 @@
                     </li>
                     <li>
                         <a href="#sidebarSeo" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-search"></i>
                             <span> Seo Setting </span>
                             <span class="menu-arrow"></span>
                         </a>
@@ -215,7 +215,7 @@
                     </li>
                     <li>
                         <a href="#sidebarPhoto" data-bs-toggle="collapse">
-                            <i class="mdi mdi-black-mesa"></i>
+                            <i class="fa fa-image"></i>
                             <span> Photo Setting </span>
                             <span class="menu-arrow"></span>
                         </a>

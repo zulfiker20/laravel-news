@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-
+@section('title', 'Edit Video Gallery')
 @section('content')
 <div class="page-content">
     <div class="container-fluid">

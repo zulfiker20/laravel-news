@@ -1,4 +1,5 @@
 @extends('front.layouts.app')
+@section('title', 'Reporter Page')
 @section('content')
     <section class="author-page">
         <div class="container">

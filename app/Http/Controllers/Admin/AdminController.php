@@ -7,19 +7,40 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-
+use App\Models\Category;
+use App\Models\Subcategory;
+use App\Models\Post;
+use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 
 class AdminController extends Controller
 {
     public function dashboard()
+
     {
-        return view('admin.dashboard');
+        $totalCategory = Category::count();
+        $totalSubCategory = Subcategory::count();
+        $totalUser = User::count();
+        $totalPost = Post::count();
+        $pendingPost = Post::where('status', 0)->count();
+        $publishPost = Post::where('status', 1)->count();
+        $totalReview = Review::count();
+        $pendingReview = Review::where('status', '0')->count();
+        $publishReview = Review::where('status', '1')->count();
+        return view('admin.dashboard', compact(
+            'totalCategory',
+            'totalSubCategory',
+            'totalUser',
+            'totalPost',
+            'pendingPost',
+            'publishPost',
+            'totalReview',
+            'pendingReview',
+            'publishReview'
+        ));
     }
-    public function login()
-    {
-        return view('admin.login.index');
-    }
+   
+    
     public function logout(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();

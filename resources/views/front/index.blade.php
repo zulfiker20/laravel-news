@@ -1,4 +1,5 @@
 @extends('front.layouts.app')
+@section('title', 'Easy News')
 @section('content')
     <div class="container">
         <div class="row">
