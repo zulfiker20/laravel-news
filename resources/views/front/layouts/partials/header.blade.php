@@ -49,7 +49,7 @@
                   <div class="col-lg-4 col-md-4">
                       <div class="logo">
                           <a href=" " title="NewsFlash">
-                              <img src="assets/images/logo.png" alt="NewsFlash" title="NewsFlash">
+                              <img src="{{ asset('front/assets/images/logo.png') }}" alt="Logo">
                           </a>
                       </div>
                   </div>

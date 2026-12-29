@@ -1458,12 +1458,6 @@
                     </div>
                     <div class="homeGallery1 owl-carousel owl-loaded owl-drag">
 
-
-
-
-
-
-
                         <div class="owl-stage-outer">
                             <div class="owl-stage"
                                 style="transition: all 1s ease 0s; width: 2515px; transform: translate3d(-463px, 0px, 0px);">
@@ -1643,7 +1637,7 @@
                         @foreach ($videoGalleries as $videoGallery)
                             <div class="secFive-smallItem">
                                 <div class="secFive-smallImg">
-                                    <img src="assets/images/lazy.jpg">
+                                    <img src="{{ asset('storage/'.$videoGallery->image) }}">
                                     <a href="{{ $videoGallery->url }}" class="home-video-icon popup"><i
                                             class="las la-video"></i></a>
                                     <h5 class="secFive_title2">

@@ -22,7 +22,7 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::get('/admin/change/password', [AdminController::class, 'ChangePassword'])->name('admin.change.password');
     Route::post('/admin/update/password', [AdminController::class, 'UpdatePassword'])->name('admin.update.password');
 
-    // all admin
+    // all admin    
     Route::get('/admin/all', [AllAdminController::class, 'AllAdmin'])->name('admin.all');
     Route::get('/admin/create', [AllAdminController::class, 'CreateAdmin'])->name('admin.create');
     Route::post('/admin/store', [AllAdminController::class, 'StoreAdmin'])->name('admin.store');
@@ -38,13 +38,9 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::post('/admin/banner/update/{id}', [BannerController::class, 'UpdateBanners'])->name('admin.banner.update');
 });
 
-
-
-
-
 Route::middleware(['auth', IsUser::class])->group(function () {
     Route::get('user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
-     Route::post('/user/login', [UserDashboardController::class, 'UserLogin'])->name('user.login.submit');
+    Route::post('/user/login', [UserDashboardController::class, 'UserLogin'])->name('user.login.submit');
     Route::get('/user/logout', [UserDashboardController::class, 'userlogout'])->name('user.logout');
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
     Route::get('/user/change/password', [UserDashboardController::class, 'ChangePassword'])->name('user.change.password');
@@ -119,10 +115,10 @@ Route::get('/reporter/{id}', [PostController::class, 'ReporterNews'])->name('rep
 use App\Http\Controllers\Front\ReviewController;
 
 Route::post('/review/store/{post_id}', [ReviewController::class, 'StoreReview'])->name('store.review');
- Route::get('/review/pending', [ReviewController::class, 'PendingReview'])->name('pending.review');
- Route::get('/review/approve/{id}', [ReviewController::class, 'ApproveReview'])->name('approve.review');
- Route::get('/review/published', [ReviewController::class, 'PublishedReview'])->name('published.review');
- Route::get('/review/delete/{id}', [ReviewController::class, 'DeleteReview'])->name('delete.review');
+Route::get('/review/pending', [ReviewController::class, 'PendingReview'])->name('pending.review');
+Route::get('/review/approve/{id}', [ReviewController::class, 'ApproveReview'])->name('approve.review');
+Route::get('/review/published', [ReviewController::class, 'PublishedReview'])->name('published.review');
+Route::get('/review/delete/{id}', [ReviewController::class, 'DeleteReview'])->name('delete.review');
 
 
 
