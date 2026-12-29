@@ -33,7 +33,7 @@
                                                 <div class="secOne_newsContent">
                                                     <div class="sec-one-image">
                                                         <a href=" "><img class="lazyload"
-                                                                src="{{ asset($news->image) }}"></a>
+                                                                src="{{ asset('storage/' . $news->image) }}"></a>
                                                         <h6 class="sec-small-cat">
                                                             <a href=" ">
                                                                 {{ $news->post_date }}
@@ -66,24 +66,20 @@
 
                                 $news_slider = App\Models\Post::where('status', 1)
                                     ->where('first_section_three', 1)
-                                    ->limit(2)
+                                    ->limit(3)
                                     ->get();
                             @endphp
                             <div class="secOne-smallItem">
                                 @foreach ($news_slider as $news)
                                     <div class="secOne-smallImg">
-                                        <a href=" "><img class="lazyload" src="{{ asset($news->image) }}"></a>
+                                        <a href=" "><img class="lazyload"
+                                                src="{{ asset('storage/' . $news->image) }}"></a>
                                         <h5 class="secOne_smallTitle">
                                             <a href=" "> {{ $news->title }} </a>
                                         </h5>
                                     </div>
                                 @endforeach
-                                <div class="secOne-smallImg">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h5 class="secOne_smallTitle">
-                                        <a href=" ">Why people are industry hopping </a>
-                                    </h5>
-                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -101,7 +97,8 @@
                                     <div class="sec-one-wrpp2">
                                         <div class="secOne-news">
                                             <div class="secOne-image2">
-                                                <a href=" "><img class="lazyload" src="{{ asset($news->image) }}"></a>
+                                                <a href=" "><img class="lazyload"
+                                                        src="{{ asset('storage/' . $news->image) }}"></a>
                                             </div>
                                             <h4 class="secOne-title2">
                                                 <a href="{{ route('posts.details', $news->slug) }}"> {{ $news->title }}
@@ -173,147 +170,40 @@
                     <div class="tab-content" id="pills-tabContent">
                         <div class="tab-pane active show  fade" id="recent" role="tabpanel" aria-labelledby="recent">
                             <div class="news-titletab">
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
+                                @php
 
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">5th Convocation of IIUC on
-                                            Sunday </a></h4>
-                                </div>
+                                    $latestPosts = \App\Models\Post::where('status', 1)
+
+                                        ->latest()
+                                        ->take(8)
+                                        ->get();
+                                @endphp
+
+
+
+                                @foreach ($latestPosts as $post)
+                                    <div class="tab-image tab-border">
+
+                                        <a href="">
+                                            <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                                alt="{{ $post->title }}">
+                                        </a>
+
+                                        <h4 class="tab_hadding">
+                                            <a href="">
+                                                {{ $post->title }}
+                                            </a>
+                                        </h4>
+
+                                    </div>
+                                @endforeach
+
                             </div>
                         </div>
                         <div class="tab-pane fade" id="popular" role="tabpanel" aria-labelledby="popular">
                             <div class="news-titletab">
 
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
 
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
-
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
-
-
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
-
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
 
                                 <div class="tab-image tab-border">
                                     <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
@@ -423,8 +313,7 @@
                                             <div class="sec-two-wrpp">
                                                 <div class="section-two-image">
 
-                                                    <a href=" "><img class="lazyload"
-                                                            src="assets/images/lazy.jpg"></a>
+                                                    <a href=" "><img class="lazyload" src=""></a>
                                                 </div>
                                                 <h5 class="sec-two-title">
                                                     <a href=" ">{{ $new->title }}</a>
@@ -453,7 +342,7 @@
 
                                                     <div class="section-two-image">
                                                         <a href=" "><img class="lazyload"
-                                                            src="assets/images/lazy.jpg"></a>
+                                                                src="assets/images/lazy.jpg"></a>
                                                     </div>
 
                                                     <h5 class="sec-two-title">
@@ -480,14 +369,13 @@
             </div>
         </div>
     </section>
-
     <div class="container">
         <div class="row">
             <div class="col-lg-6 col-md-6">
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -495,7 +383,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -609,27 +497,19 @@
 
     <div class="container">
         <div class="row">
-            <div class="col-lg-4 col-md-4">
+            <div class="col-lg-6 col-md-6">
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-4">
+            <div class="col-lg-6 col-md-6">
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-4">
-                <div class="themesBazar_widget">
-                    <div class="textwidget">
-                        <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -835,7 +715,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -843,7 +723,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -951,14 +831,13 @@
             </div>
         </div>
     </section>
-
     <div class="container">
         <div class="row">
             <div class="col-lg-6 col-md-6">
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -966,7 +845,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -1110,7 +989,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -1118,13 +997,12 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
     <section class="section-seven">
         <div class="container">
 
@@ -1208,7 +1086,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -1216,7 +1094,7 @@
                 <div class="themesBazar_widget">
                     <div class="textwidget">
                         <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto"></p>
+                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
                     </div>
                 </div>
             </div>
@@ -1229,119 +1107,113 @@
                 <div class="col-lg-4 col-md-4">
 
                     <h2 class="themesBazar_cat04"> <a href=" "> <i class="las la-align-justify"></i>
-                            ENTERTAINMENT </a> </h2>
+                            Electronics </a> </h2>
+                    @php
+                        $posts = \App\Models\Post::with([
+                            'category' => function ($query) {
+                                $query->where('category_name', 'Electronics');
+                            },
+                        ])
+                            ->where('status', 1)
+                            ->latest()
+                            ->take(3)
+                            ->get();
+                    @endphp
 
                     <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Dowry case: Cricketer Al-Amin gets anticipatory bail</a>
+
+
+                        @foreach ($posts as $post)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+
+                                    <a href="">
+                                        <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                            alt="{{ $post->title }}">
+                                    </a>
+
+                                    <h5 class="secFive_title2">
+                                        <a href="">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h5>
+
+                                </div>
                             </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Dowry case: Cricketer Al-Amin gets anticipatory bail</a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Dowry case: Cricketer Al-Amin gets anticipatory bail</a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Dowry case: Cricketer Al-Amin gets anticipatory bail</a>
-                                </h5>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
                     <h2 class="themesBazar_cat04"> <a href=" "> <i class="las la-align-justify"></i>
-                            FEATURE </a> </h2>
+                            Mobile Phones </a> </h2>
+
+                    @php
+                        $posts = \App\Models\Post::whereHas('category', function ($query) {
+                            $query->where('category_name', 'Mobile Phones');
+                        })
+                            ->where('status', 1)
+                            ->latest()
+                            ->take(3)
+                            ->get();
+                    @endphp
 
                     <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Liverpool thrashed by Napoli in Champions League </a>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Liverpool thrashed by Napoli in Champions League </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Liverpool thrashed by Napoli in Champions League </a>
-                                </h5>
-                            </div>
-                        </div>
 
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Liverpool thrashed by Napoli in Champions League </a>
-                                </h5>
+                        @foreach ($posts as $post)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+
+                                    <a href="">
+                                        <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                            alt="{{ $post->title }}">
+                                    </a>
+
+                                    <h5 class="secFive_title2">
+                                        <a href="">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h5>
+
+                                </div>
                             </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
                     <h2 class="themesBazar_cat04"> <a href=" "> <i class="las la-align-justify"></i>
-                            FACEBOOK NEWS </a> </h2>
+                            Laptops </a> </h2>
+                    @php
+                        $posts = \App\Models\Post::whereHas('category', function ($query) {
+                            $query->where('category_name', 'Laptops');
+                        })
+                            ->where('status', 1)
+                            ->latest()
+                            ->take(3)
+                            ->get();
+                    @endphp
 
                     <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Lewandowski hits Barca hit-trick before Bayern return </a>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Lewandowski hits Barca hit-trick before Bayern return
+
+                        @foreach ($posts as $post)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+
+                                    <a href="">
+                                        <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                            alt="{{ $post->title }}">
                                     </a>
-                                </h5>
+
+                                    <h5 class="secFive_title2">
+                                        <a href="">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h5>
+
+                                </div>
                             </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Lewandowski hits Barca hit-trick before Bayern return
-                                    </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Lewandowski hits Barca hit-trick before Bayern return
-                                    </a>
-                                </h5>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -1372,72 +1244,9 @@
                         <div class="owl-stage-outer">
                             <div class="owl-stage"
                                 style="transform: translate3d(-4764px, 0px, 0px); transition: all 1s ease 0s; width: 5558px;">
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 6 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 6 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 5 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 4 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 3 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 784px; margin-right: 10px;">
-                                    <div class="item">
-                                        <div class="photo">
-                                            <a class="themeGallery" href="assets/images/6786.jpg">
-                                                <img src="assets/images/lazy.jpg" alt="PHOTO"></a>
-                                            <h3 class="photoCaption">
-                                                <a href=" ">PHOTO GALLARY 2 </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
+
+
+
                                 <div class="owl-item active" style="width: 784px; margin-right: 10px;">
                                     <div class="item">
                                         <div class="photo">
@@ -1637,7 +1446,7 @@
                         @foreach ($videoGalleries as $videoGallery)
                             <div class="secFive-smallItem">
                                 <div class="secFive-smallImg">
-                                    <img src="{{ asset('storage/'.$videoGallery->image) }}">
+                                    <img src="{{ asset('storage/' . $videoGallery->image) }}">
                                     <a href="{{ $videoGallery->url }}" class="home-video-icon popup"><i
                                             class="las la-video"></i></a>
                                     <h5 class="secFive_title2">
