@@ -87,7 +87,6 @@ Route::post('post/search', [FrontIndexController::class, 'search'])->name('post.
 
 
 use App\Http\Controllers\Admin\VideoController;
-
 Route::get('/video-galleries', [VideoController::class, 'index'])->name('admin.video_gallery.index');
 Route::get('/video-galleries/create', [VideoController::class, 'create'])->name('admin.video_gallery.create');
 Route::post('/video-galleries/store', [VideoController::class, 'store'])->name('admin.video_gallery.store');
@@ -128,44 +127,6 @@ Route::post('/post/store', [PostController::class, 'store'])->name('post.store')
 Route::get('/post/edit/{id}', [PostController::class, 'edit'])->name('post.edit');
 Route::post('/post/update/{id}', [PostController::class, 'update'])->name('post.update');
 Route::delete('/post/delete/{id}', [PostController::class, 'destroy'])->name('post.delete');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 Route::middleware('auth')->group(function () {

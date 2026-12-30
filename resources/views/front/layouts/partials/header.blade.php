@@ -9,7 +9,7 @@
               <div class="col-lg-4 col-md-4">
                   <div class="date">
                       <i class="lar la-calendar"></i>
-                      Dhaka, Saturday, 10th September 2022
+                     {{ now('Asia/Dhaka')->format('d-m-Y h:i A') }}
                   </div>
               </div>
               <div class="col-lg-4 col-md-4">
@@ -109,9 +109,6 @@
                                   <a class="dd-toggle" href=" "><span class="icon-plus"></span></a>
                               </li>
                           @endforeach
-
-
-
                       </ul>
                   </div>
               </div>
@@ -144,7 +141,7 @@
                                   @endphp
                                   @foreach ($breaking_news as $news)
                                       <a href=" ">
-                                          <img src="assets/images/favicon.gif" alt="Logo" title="Logo"
+                                          <img src="{{ asset('front/assets/images/favicon.gif') }}" alt="Logo" title="Logo"
                                               width="30px" height="auto">
                                           {{ $news->title }}
                                       </a>

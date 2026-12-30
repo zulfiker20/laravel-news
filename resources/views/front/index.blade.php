@@ -97,7 +97,7 @@
                                     <div class="sec-one-wrpp2">
                                         <div class="secOne-news">
                                             <div class="secOne-image2">
-                                                <a href=" "><img class="lazyload"
+                                                <a href="{{ route('posts.details', $news->slug) }}"><img class="lazyload"
                                                         src="{{ asset('storage/' . $news->image) }}"></a>
                                             </div>
                                             <h4 class="secOne-title2">
@@ -106,7 +106,7 @@
                                             </h4>
                                         </div>
                                         <div class="cat-meta">
-                                            <a href=" "> <i class="lar la-newspaper"></i>
+                                            <a href="{{ route('posts.details', $news->slug) }}"> <i class="lar la-newspaper"></i>
                                                 {{ \Carbon\Carbon::parse($news->post_date)->format('d-m-Y') }}
                                             </a>
                                         </div>
@@ -184,13 +184,13 @@
                                 @foreach ($latestPosts as $post)
                                     <div class="tab-image tab-border">
 
-                                        <a href="">
+                                        <a href="{{ route('posts.details', $post->slug) }}">
                                             <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
                                                 alt="{{ $post->title }}">
                                         </a>
 
                                         <h4 class="tab_hadding">
-                                            <a href="">
+                                            <a href="{{ route('posts.details', $post->slug) }}">
                                                 {{ $post->title }}
                                             </a>
                                         </h4>
@@ -205,12 +205,22 @@
 
 
 
-                                <div class="tab-image tab-border">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                    <a href=" " class="tab-icon"><i class="la la-play"></i></a>
-                                    <h4 class="tab_hadding"><a href=" ">Nasa’s Artemis Moon rocket
-                                            second launch </a></h4>
-                                </div>
+                               @foreach ($latestPosts as $post)
+                                    <div class="tab-image tab-border">
+
+                                        <a href="{{ route('posts.details', $post->slug) }}">
+                                            <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                                alt="{{ $post->title }}">
+                                        </a>
+
+                                        <h4 class="tab_hadding">
+                                            <a href="{{ route('posts.details', $post->slug) }}">
+                                                {{ $post->title }}
+                                            </a>
+                                        </h4>
+
+                                    </div>
+                                @endforeach
 
 
 
@@ -218,14 +228,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="themesBazar_widget">
-                        <h3 style="margin-top:5px"> Our Like Page </h3>
-                    </div>
-                    <div class="facebook-content">
-                        <iframe src=" " width="260" height="170" style="border:none;overflow:hidden"
-                            scrolling="no" frameborder="0" allowfullscreen="true"
-                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
-                    </div>
+                   
+                    
                     <div class="themesBazar_widget">
                         <h3 style="margin-top:5px"> Our Like Page </h3>
                     </div>
@@ -273,7 +277,7 @@
                         <div class="themesBazar_cat6">
                             <ul class="nav nav-pills" id="categori-tab" role="tablist">
                                 @php
-                                    $categories = App\Models\Category::limit(8)->get();
+                                    $categories = App\Models\Category::limit(6)->get();
                                 @endphp
                                 <li class="nav-item" role="presentation">
                                     <div class="nav-link active" id="categori-tab1" data-bs-toggle="pill"
@@ -313,7 +317,7 @@
                                             <div class="sec-two-wrpp">
                                                 <div class="section-two-image">
 
-                                                    <a href=" "><img class="lazyload" src=""></a>
+                                                    <a href=""><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                                 </div>
                                                 <h5 class="sec-two-title">
                                                     <a href=" ">{{ $new->title }}</a>
@@ -342,7 +346,7 @@
 
                                                     <div class="section-two-image">
                                                         <a href=" "><img class="lazyload"
-                                                                src="assets/images/lazy.jpg"></a>
+                                                                src="{{ asset('storage/' . $post->image) }}"></a>
                                                     </div>
 
                                                     <h5 class="sec-two-title">
@@ -396,84 +400,40 @@
                 <div class="col-lg-8 col-md-8">
 
                     <h2 class="themesBazar_cat07"> <a href=" "> <i class="las la-align-justify"></i>
-                            NATIONAL </a> </h2>
+                           {{ $skip_cat_0->category_name }}</a> </h2>
 
                     <div class="row">
+                        @foreach($skip_news_0 as $item) 
+                         @if($loop->index < 1)
                         <div class="col-lg-6 col-md-6">
                             <div class="secThree-bg">
                                 <div class="sec-theee-image">
-                                    <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                 </div>
                                 <h4 class="secThree-title">
-                                    <a href=" ">College tops the best list again </a>
+                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                 </h4>
                             </div>
-                            <div class="row">
-                                <div class="themesBazar-2 themesBazar-m2">
-                                    <div class="secThree-wrpp">
-                                        <div class="sec-theee-image2">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        </div>
-                                        <h4 class="secThree-title2">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h4>
-                                    </div>
-                                </div>
-                                <div class="themesBazar-2 themesBazar-m2">
-                                    <div class="secThree-wrpp">
-                                        <div class="sec-theee-image2">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        </div>
-                                        <h4 class="secThree-title2">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h4>
-                                    </div>
-                                </div>
-                            </div>
+                           
                         </div>
+                        @endif
+                         @endforeach
+                          
                         <div class="col-lg-6 col-md-6">
                             <div class="bg2">
+                                @foreach($skip_news_0 as $item) 
+                                 @if($loop->index > 0) 
                                 <div class="secThree-smallItem">
                                     <div class="secThree-smallImg">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <a href=" " class="small-icon3"><i class="la la-play"></i></a>
+                                        <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
+                                        <a href="{{ route('posts.details', $item->slug) }}" class="small-icon3"><i class="la la-play"></i></a>
                                         <h5 class="secOne_smallTitle">
-                                            <a href=" ">College tops the best list again </a>
+                                            <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                         </h5>
                                     </div>
                                 </div>
-                                <div class="secThree-smallItem">
-                                    <div class="secThree-smallImg">
-                                        <a href="  "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secOne_smallTitle">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="secThree-smallItem">
-                                    <div class="secThree-smallImg">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secOne_smallTitle">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="secThree-smallItem">
-                                    <div class="secThree-smallImg">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secOne_smallTitle">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="secThree-smallItem">
-                                    <div class="secThree-smallImg">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secOne_smallTitle">
-                                            <a href=" ">College tops the best list again </a>
-                                        </h5>
-                                    </div>
-                                </div>
+                                @endif
+                                 @endforeach
                             </div>
                         </div>
                     </div>
@@ -521,8 +481,8 @@
             <div class="row">
                 <div class="col-lg-12 col-md-12">
 
-                    <h2 class="themesBazar_cat04"> <a href=" "> <i class="las la-align-justify"></i>
-                            POLITICS </a> </h2>
+                    <h2 class="themesBazar_cat04"> <a href=""> <i class="las la-align-justify"></i>
+                             {{ $skip_cat_2->category_name }} </a> </h2>
 
                     <div class="secFour-slider owl-carousel owl-loaded owl-drag">
 
@@ -536,166 +496,21 @@
                         <div class="owl-stage-outer">
                             <div class="owl-stage"
                                 style="transform: translate3d(-3294px, 0px, 0px); transition: all 1s ease 0s; width: 4792px;">
+                                 @foreach($skip_news_2 as $item) 
                                 <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
                                     <div class="secFour-wrpp ">
                                         <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                             <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
+                                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                             </h5>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item active" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned active" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned active" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned active" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                            <h5 class="secFour-title">
-                                                <a href=" ">How Bollywood movies recover money when</a>
-                                            </h5>
-                                        </div>
-                                    </div>
-                                </div>
+                               
+                                @endforeach
+                                
+                               
                             </div>
                         </div>
                         <div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev"><i
@@ -735,252 +550,95 @@
             <div class="row">
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=" "> BIZ-ECON </a> <span> <a href=" "> More <i
+                    <h2 class="themesBazar_cat01"> <a href=""> {{ $skip_cat_3->category_name }}  </a> <span> <a href=" "> More <i
                                     class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
+                         @foreach($skip_news_3 as $item) 
+                          @if($loop->index < 1)
                         <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                             <div class="secFive-title">
-                                <a href=" ">Recovering money from selling rights</a>
+                                <a href=" ">{{ $item->title }}</a>
                             </div>
                         </div>
+                        @endif
+                         @endforeach
+                        @foreach($skip_news_3 as $item) 
                         <div class="secFive-smallItem">
                             <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                 <h5 class="secFive_title2">
-                                    <a href=" ">Recovering money from selling rights</a>
+                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                 </h5>
                             </div>
                         </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Recovering money from selling rights</a>
-                                </h5>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=" "> INTERNATIONAL </a> <span> <a href=" ">More
+                    <h2 class="themesBazar_cat01"> <a href=" ">  {{ $skip_cat_4->category_name }} </a> <span> <a href=" ">More
                                 <i class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
+                        @foreach($skip_news_4 as $item) 
+                         @if($loop->index < 1)
                         <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                             <div class="secFive-title">
-                                <a href=" ">How important are box office numbers</a>
+                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                             </div>
                         </div>
+                        @endif
+                         @endforeach
+                          @foreach($skip_news_4 as $item) 
                         <div class="secFive-smallItem">
                             <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                 <h5 class="secFive_title2">
-                                    <a href=" ">How important are box office numbers</a>
+                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                 </h5>
                             </div>
                         </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">How important are box office numbers</a>
-                                </h5>
-                            </div>
-                        </div>
+                         @endforeach
+                       
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=" "> SPORTS </a> <span> <a href=" "> More <i
+                    <h2 class="themesBazar_cat01"> <a href=" "> {{ $skip_cat_5->category_name }} </a> <span> <a href=" "> More <i
                                     class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
+                        @foreach($skip_news_5 as $item) 
+                         @if($loop->index < 1)
                         <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                             <div class="secFive-title">
-                                <a href=" ">Britney Spears says "I don't believe in God anymore" </a>
+                                <a href=" ">{{ $item->title }}</a>
                             </div>
                         </div>
+                        @endif
+                         @endforeach
+                        @foreach($skip_news_5 as $item) 
                         <div class="secFive-smallItem">
                             <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                 <h5 class="secFive_title2">
-                                    <a href=" ">Britney Spears says "I don't believe in God anymore"
-                                    </a>
+                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                 </h5>
                             </div>
                         </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Britney Spears says "I don't believe in God anymore"
-                                    </a>
-                                </h5>
-                            </div>
-                        </div>
+                         @endforeach
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-6 col-md-6">
-                <div class="themesBazar_widget">
-                    <div class="textwidget">
-                        <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6 col-md-6">
-                <div class="themesBazar_widget">
-                    <div class="textwidget">
-                        <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                src="{{ asset($banner->home_one) }}" alt="" width="100%" height="auto"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-    <section class="section-five">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-4">
-
-                    <h2 class="themesBazar_cat01"> <a href=" "> EDUCATION </a> <span> <a href=" "> More <i
-                                    class="las la-arrow-circle-right"></i> </a></span>
-                    </h2>
-
-                    <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-4">
-
-                    <h2 class="themesBazar_cat01"> <a href=" "> SCI-TECH </a> <span> <a href=" "> More <i
-                                    class="las la-arrow-circle-right"></i> </a></span>
-                    </h2>
-
-                    <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Nora Fatehi questioned in Rs 200cr extortion case </a>
-                                </h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-4">
-
-                    <h2 class="themesBazar_cat01"> <a href=" "> SCI-TECH </a> <span> <a href=" ">More <i
-                                    class="las la-arrow-circle-right"></i> </a></span>
-                    </h2>
-
-                    <div class="white-bg">
-                        <div class="secFive-image">
-                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                            <div class="secFive-title">
-                                <a href=" ">Gazi Mazharul Anwar buried in mother's grave </a>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Gazi Mazharul Anwar buried in mother's grave </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Gazi Mazharul Anwar buried in mother's grave </a>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <h5 class="secFive_title2">
-                                    <a href=" ">Gazi Mazharul Anwar buried in mother's grave </a>
-                                </h5>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
 
 
     <div class="container">
@@ -1012,67 +670,38 @@
             <div class="secSecven-color">
                 <div class="row">
                     <div class="col-lg-5 col-md-5">
+                         @foreach($skip_news_8 as $item)
+                          @if($loop->index < 1)
                         <div class="black-bg">
                             <div class="secSeven-image">
-                                <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                <a href=" " class="video-icon6"><i class="la la-play"></i></a>
+                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
+                                <a href="{{ route('posts.details', $item->slug) }}" class="video-icon6"><i class="la la-play"></i></a>
                             </div>
                             <h6 class="secSeven-title">
-                                <a href=" ">Sachin backs Arshdeep after crucial dropped catch </a>
+                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                             </h6>
                             <div class="secSeven-details">
-                                If filmmakers recover their money from selling OTT, satellite and music rights,
-                                how much do ticket sales matter? According to Johar, ticket sales is of utmost<a
-                                    href=" "> More..</a>
+                               {{ $item->details }}<a
+                                    href="{{ route('posts.details', $item->slug) }}"> More..</a>
                             </div>
                         </div>
+                        @endif
+                        @endforeach
                     </div>
                     <div class="col-lg-7 col-md-7">
                         <div class="row">
+                            @foreach($skip_news_8 as $item) 
                             <div class="themesBazar-2 themesBazar-m2">
                                 <div class="secSeven-wrpp ">
                                     <div class="secSeven-image2">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                        <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
                                         <h5 class="secSeven-title2">
-                                            <a href=" ">How Neymar, Mbappe & Messi are finally thriving
-                                                at PSG </a>
+                                            <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
                                         </h5>
                                     </div>
                                 </div>
                             </div>
-                            <div class="themesBazar-2 themesBazar-m2">
-                                <div class="secSeven-wrpp ">
-                                    <div class="secSeven-image2">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secSeven-title2">
-                                            <a href=" ">How Neymar, Mbappe & Messi are finally thriving
-                                                at PSG </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="themesBazar-2 themesBazar-m2">
-                                <div class="secSeven-wrpp ">
-                                    <div class="secSeven-image2">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secSeven-title2">
-                                            <a href=" ">How Neymar, Mbappe & Messi are finally thriving
-                                                at PSG </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="themesBazar-2 themesBazar-m2">
-                                <div class="secSeven-wrpp ">
-                                    <div class="secSeven-image2">
-                                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        <h5 class="secSeven-title2">
-                                            <a href=" ">How Neymar, Mbappe & Messi are finally thriving
-                                                at PSG </a>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
+                           @endforeach
                         </div>
                     </div>
                 </div>
@@ -1127,13 +756,13 @@
                             <div class="secFive-smallItem">
                                 <div class="secFive-smallImg">
 
-                                    <a href="">
+                                    <a href="{{ route('posts.details', $post->slug) }}">
                                         <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
                                             alt="{{ $post->title }}">
                                     </a>
 
                                     <h5 class="secFive_title2">
-                                        <a href="">
+                                        <a href="{{ route('posts.details', $post->slug) }}">
                                             {{ $post->title }}
                                         </a>
                                     </h5>
@@ -1164,13 +793,13 @@
                             <div class="secFive-smallItem">
                                 <div class="secFive-smallImg">
 
-                                    <a href="">
+                                    <a href="{{ route('posts.details', $post->slug) }}">
                                         <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
                                             alt="{{ $post->title }}">
                                     </a>
 
                                     <h5 class="secFive_title2">
-                                        <a href="">
+                                        <a href="{{ route('posts.details', $post->slug) }}">
                                             {{ $post->title }}
                                         </a>
                                     </h5>
@@ -1200,13 +829,13 @@
                             <div class="secFive-smallItem">
                                 <div class="secFive-smallImg">
 
-                                    <a href="">
+                                    <a href="{{ route('posts.details', $post->slug) }}">
                                         <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
                                             alt="{{ $post->title }}">
                                     </a>
 
                                     <h5 class="secFive_title2">
-                                        <a href="">
+                                        <a href="{{ route('posts.details', $post->slug) }}">
                                             {{ $post->title }}
                                         </a>
                                     </h5>
