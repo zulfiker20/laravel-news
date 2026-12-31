@@ -22,7 +22,7 @@
 
                             @if($post->image)
                                 <img
-                                    src="{{ asset($post->image) }}"
+                                    src="{{ asset('storage/' . $post->image) }}"
                                     class="card-img-top"
                                     alt="{{ $post->title }}"
                                     style="height:200px; object-fit:cover;"

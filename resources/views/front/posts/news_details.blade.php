@@ -51,21 +51,13 @@
                     </div>
 
                     <div class="single-image">
-                        <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                        <a href=" "><img class="lazyload" src="{{ asset('storage/' . $posts->image) }}"></a>
                         <h2 class="single-caption2">
                             Caption Caption Caption Caption Caption
                         </h2>
                     </div>
 
-                    <div class="single-page-add2">
-                        <div class="themesBazar_widget">
-                            <div class="textwidget">
-                                <p><img loading="lazy" class="aligncenter size-full wp-image-74"
-                                        src="assets/images/biggapon-1.gif" alt="" width="100%" height="auto">
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                   
                     <div class="single-details">
                         <p>
                             {{ $posts->details }}
@@ -88,7 +80,7 @@
 
                     <h3 class="single-social-title">
                         Share News </h3>
-                    <div class="single-page-social">
+                    {{-- <div class="single-page-social">
                         <a href=" " target="_blank" title="Facebook"><i class="lab la-facebook-f"></i></a><a
                             href=" " target="_blank"><i class="lab la-twitter"></i></a><a href=" "
                             target="_blank"><i class="lab la-linkedin-in"></i></a><a href=" " target="_blank"><i
@@ -101,7 +93,49 @@
                                 }
                             </script>
                         </a>
-                    </div>
+                    </div> --}}
+
+                    @php
+    $shareUrl = urlencode(url()->current());
+    $shareTitle = urlencode($posts->title ?? '');
+    $shareImage = urlencode(asset($posts->image ?? ''));
+@endphp
+
+<h3 class="single-social-title">
+    Share News
+</h3>
+<div class="single-page-social">
+    <!-- Facebook -->
+    <a href="https://facebook.com{{ $shareUrl }}" target="_blank" rel="noopener noreferrer" title="Facebook">
+        <i class="lab la-facebook-f"></i>
+    </a>
+
+    <!-- Twitter / X -->
+    <a href="https://twitter.com{{ $shareUrl }}&text={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Twitter">
+        <i class="lab la-twitter"></i>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://linkedin.com{{ $shareUrl }}" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+        <i class="lab la-linkedin-in"></i>
+    </a>
+
+    <!-- Digg -->
+    <a href="https://digg.com{{ $shareUrl }}&title={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Digg">
+        <i class="lab la-digg"></i>
+    </a>
+
+    <!-- Pinterest -->
+    <a href="https://pinterest.com{{ $shareUrl }}&media={{ $shareImage }}&description={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Pinterest">
+        <i class="lab la-pinterest-p"></i>
+    </a>
+
+    <!-- Print -->
+    <a href="#" onclick="window.print(); return false;" title="Print">
+        <i class="las la-print"></i>
+    </a>
+</div>
+
 
                    
                         @foreach ($reviews as $review)
@@ -191,7 +225,7 @@
                                 <div class="related-wrpp">
                                     <div class="related-image">
                                         <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
-                                                src="assets/images/lazy.jpg"></a>
+                                                src="{{ asset('storage/' . $post->image) }}"></a>
                                     </div>
                                     <h4 class="related-title">
                                         <a href="{{ route('posts.details', $post->slug) }}">{{ $post->title }}</a>
@@ -242,7 +276,7 @@
                                         <div class="archive-tabWrpp archiveTab-border">
                                             <div class="archiveTab-image ">
                                                 <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
-                                                        src="assets/images/lazy.jpg"></a>
+                                                        src="{{ asset('storage/' . $post->image) }}"></a>
                                             </div>
                                             <a href="{{ route('posts.details', $post->slug) }}"
                                                 class="archiveTab-icon2"><i class="la la-play"></i></a>
@@ -266,7 +300,7 @@
                                         <div class="archive-tabWrpp archiveTab-border">
                                             <div class="archiveTab-image ">
                                                 <a href="{{ route('posts.details', $post->slug) }}"><img class="lazyload"
-                                                        src="assets/images/lazy.jpg"></a>
+                                                        src="{{ asset('storage/' . $post->image) }}"></a>
                                             </div>
                                             <a href="{{ route('posts.details', $post->slug) }}"
                                                 class="archiveTab-icon2"><i class="la la-play"></i></a>

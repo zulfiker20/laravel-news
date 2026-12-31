@@ -48,7 +48,6 @@ Route::middleware(['auth', IsUser::class])->group(function () {
 });
 
 use App\Http\Controllers\Admin\CategoryController;
-
 Route::get('/category', [CategoryController::class, 'index'])->name('admin.category.index');
 Route::get('/category/create', [CategoryController::class, 'create'])->name('admin.category.create');
 Route::post('/category/store', [CategoryController::class, 'store'])->name('admin.category.store');
@@ -60,7 +59,6 @@ Route::get('/category/{slug}', [FrontCategoryController::class, 'categoryPost'])
 
 
 use App\Http\Controllers\Admin\SubcategoryController;
-
 Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('admin.subcategory.index');
 Route::get('/subcategory/create', [SubcategoryController::class, 'create'])->name('admin.subcategory.create');
 Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('admin.subcategory.store');
@@ -70,7 +68,6 @@ Route::delete('/subcategory/delete/{id}', [SubcategoryController::class, 'destro
 
 
 use App\Http\Controllers\Admin\MultiImageController;
-
 Route::get('/multi-images', [MultiImageController::class, 'index'])->name('admin.multi_image.index');
 Route::get('/multi-images/create', [MultiImageController::class, 'create'])->name('admin.multi_image.create');
 Route::post('/multi-images/store', [MultiImageController::class, 'store'])->name('admin.multi_image.store');
@@ -79,11 +76,9 @@ Route::post('/multi-images/update/{id}', [MultiImageController::class, 'update']
 Route::delete('/multi-images/delete/{id}', [MultiImageController::class, 'destroy'])->name('admin.multi_image.delete');
 
 
-
 // search
 Route::post('/search', [FrontIndexController::class, 'SearchByDate'])->name('search');
 Route::post('post/search', [FrontIndexController::class, 'search'])->name('post.search');
-
 
 
 use App\Http\Controllers\Admin\VideoController;
@@ -95,30 +90,25 @@ Route::post('/video-galleries/update/{id}', [VideoController::class, 'update'])-
 Route::delete('/video-galleries/delete/{id}', [VideoController::class, 'destroy'])->name('admin.video_gallery.delete');
 
 use App\Http\Controllers\Admin\LivetvController;
-
 Route::get('/livetv', [LivetvController::class, 'index'])->name('admin.livetv.index');
 Route::post('/livetv/update/{id}', [LivetvController::class, 'update'])->name('admin.livetv.update');
 
 use App\Http\Controllers\Admin\SeoController;
-
 Route::get('/seo/setting', [SeoController::class, 'index'])->name('admin.seo.index');
 Route::post('/seo/setting/update/{id}', [SeoController::class, 'update'])->name('admin.seo.update');
 
 
 use App\Http\Controllers\Admin\PostController;
-
 Route::get('/posts/{slug}', [PostController::class, 'postsDetails'])->name('posts.details');
 Route::get('/reporter/{id}', [PostController::class, 'ReporterNews'])->name('reporter.all.news');
 
 
 use App\Http\Controllers\Front\ReviewController;
-
 Route::post('/review/store/{post_id}', [ReviewController::class, 'StoreReview'])->name('store.review');
 Route::get('/review/pending', [ReviewController::class, 'PendingReview'])->name('pending.review');
 Route::get('/review/approve/{id}', [ReviewController::class, 'ApproveReview'])->name('approve.review');
 Route::get('/review/published', [ReviewController::class, 'PublishedReview'])->name('published.review');
 Route::get('/review/delete/{id}', [ReviewController::class, 'DeleteReview'])->name('delete.review');
-
 
 
 Route::get('/post', [PostController::class, 'index'])->name('post.index');
@@ -127,7 +117,6 @@ Route::post('/post/store', [PostController::class, 'store'])->name('post.store')
 Route::get('/post/edit/{id}', [PostController::class, 'edit'])->name('post.edit');
 Route::post('/post/update/{id}', [PostController::class, 'update'])->name('post.update');
 Route::delete('/post/delete/{id}', [PostController::class, 'destroy'])->name('post.delete');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -22,7 +22,7 @@
                                 <div class="archive-item-wrpp2">
                                     <div class="archive-shadow arch_margin">
                                         <div class="archive1_image2">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
+                                            <a href=" "><img class="lazyload" src="{{ asset('storage/' . $item->image) }}"></a>
                                             <div class="archive1-meta">
                                                 <a href=" "><i class="la la-tags"> </i>
                                                     {{ \Carbon\Carbon::parse($item->post_date)->format('l, dS F Y') }}
@@ -62,77 +62,76 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
-                    <div class="sitebar-fixd" style="position: sticky; top: 0;">
-                        <div class="archivePopular">
-                            <ul class="nav nav-pills" id="archivePopular-tab" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <div class="nav-link active" data-bs-toggle="pill" data-bs-target="#archiveTab_recent"
-                                        role="tab" aria-controls="archiveRecent" aria-selected="true"> LATEST </div>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <div class="nav-link" data-bs-toggle="pill" data-bs-target="#archiveTab_popular"
-                                        role="tab" aria-controls="archivePopulars" aria-selected="false"> POPULAR
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="tab-content" id="pills-tabContentarchive">
-                            <div class="tab-pane fade active show" id="archiveTab_recent" role="tabpanel"
-                                aria-labelledby="archiveRecent">
+                     <div class="recentPopular">
+                        <ul class="nav nav-pills" id="recentPopular-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <div class="nav-link active" id="recent-tab" data-bs-toggle="pill"
+                                    data-bs-target="#recent" role="tab" aria-controls="recent"
+                                    aria-selected="false"> LATEST </div>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <div class="nav-link" id="popular-tab" data-bs-toggle="pill" data-bs-target="#popular"
+                                    role="tab" aria-controls="popular" aria-selected="false"> POPULAR </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane active show  fade" id="recent" role="tabpanel" aria-labelledby="recent">
+                            <div class="news-titletab">
+                                @php
 
-                                <div class="archiveTab-sibearNews">
+                                    $newnewspost = App\Models\Post::orderBy('id', 'DESC')->limit(8)->get();
 
-                                    @foreach ($newnewspost as $key => $item)
-                                        <div class="archive-tabWrpp archiveTab-border">
+                                @endphp
 
-                                            <div class="archiveTab-image">
-                                                <a href="">
-                                                    <img class="lazyload" src="{{ asset($item->image) }}" alt="">
-                                                </a>
-                                            </div>
 
-                                            <a href="" class="archiveTab-icon2">
-                                                <i class="la la-play"></i>
+
+                                @foreach ($newnewspost as $post)
+                                    <div class="tab-image tab-border">
+
+                                        <a href="{{ route('posts.details', $post->slug) }}">
+                                            <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                                alt="{{ $post->title }}">
+                                        </a>
+
+                                        <h4 class="tab_hadding">
+                                            <a href="{{ route('posts.details', $post->slug) }}">
+                                                {{ $post->title }}
                                             </a>
-
-                                            <h4 class="archiveTab_hadding">
-                                                <a href="">
-                                                    {{ $item->title }}
-                                                </a>
-                                            </h4>
-
-                                            <div class="archive-conut">
-                                                {{ $key + 1 }}
-                                            </div>
-
-                                        </div>
-                                    @endforeach
-
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="archiveTab_popular" role="tabpanel"
-                                aria-labelledby="archivePopulars">
-                                <div class="archiveTab-sibearNews">
-
-
-                                    <div class="archive-tabWrpp archiveTab-border">
-                                        <div class="archiveTab-image ">
-                                            <a href=" "><img class="lazyload" src="assets/images/lazy.jpg"></a>
-                                        </div>
-                                        <a href=" " class="archiveTab-icon2"><i class="la la-play"></i></a>
-                                        <h4 class="archiveTab_hadding"><a href=" ">Why people are industry
-                                                hopping </a>
                                         </h4>
-                                        <div class="archive-conut">
-                                            1
-                                        </div>
 
                                     </div>
+                                @endforeach
 
-                                </div>
                             </div>
                         </div>
-                        <div class="siteber-add2">
+                        <div class="tab-pane fade" id="popular" role="tabpanel" aria-labelledby="popular">
+                            <div class="news-titletab">
+
+
+                                @php
+
+                                    $newspopular = App\Models\Post::orderBy('view_count', 'DESC')->limit(8)->get();
+                                @endphp
+
+                                @foreach ($newspopular as $post)
+                                    <div class="tab-image tab-border">
+
+                                        <a href="{{ route('posts.details', $post->slug) }}">
+                                            <img class="lazyload" src="{{ asset('storage/' . $post->image) }}"
+                                                alt="{{ $post->title }}">
+                                        </a>
+
+                                        <h4 class="tab_hadding">
+                                            <a href="{{ route('posts.details', $post->slug) }}">
+                                                {{ $post->title }}
+                                            </a>
+                                        </h4>
+
+                                    </div>
+                                @endforeach
+
+                            </div>
                         </div>
                     </div>
                 </div>

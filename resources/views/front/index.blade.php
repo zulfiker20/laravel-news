@@ -106,7 +106,8 @@
                                             </h4>
                                         </div>
                                         <div class="cat-meta">
-                                            <a href="{{ route('posts.details', $news->slug) }}"> <i class="lar la-newspaper"></i>
+                                            <a href="{{ route('posts.details', $news->slug) }}"> <i
+                                                    class="lar la-newspaper"></i>
                                                 {{ \Carbon\Carbon::parse($news->post_date)->format('d-m-Y') }}
                                             </a>
                                         </div>
@@ -172,16 +173,13 @@
                             <div class="news-titletab">
                                 @php
 
-                                    $latestPosts = \App\Models\Post::where('status', 1)
+                                    $newnewspost = App\Models\Post::orderBy('id', 'DESC')->limit(8)->get();
 
-                                        ->latest()
-                                        ->take(8)
-                                        ->get();
                                 @endphp
 
 
 
-                                @foreach ($latestPosts as $post)
+                                @foreach ($newnewspost as $post)
                                     <div class="tab-image tab-border">
 
                                         <a href="{{ route('posts.details', $post->slug) }}">
@@ -204,8 +202,12 @@
                             <div class="news-titletab">
 
 
+                                @php
 
-                               @foreach ($latestPosts as $post)
+                                    $newspopular = App\Models\Post::orderBy('view_count', 'DESC')->limit(8)->get();
+                                @endphp
+
+                                @foreach ($newspopular as $post)
                                     <div class="tab-image tab-border">
 
                                         <a href="{{ route('posts.details', $post->slug) }}">
@@ -228,8 +230,8 @@
                             </div>
                         </div>
                     </div>
-                   
-                    
+
+
                     <div class="themesBazar_widget">
                         <h3 style="margin-top:5px"> Our Like Page </h3>
                     </div>
@@ -317,7 +319,8 @@
                                             <div class="sec-two-wrpp">
                                                 <div class="section-two-image">
 
-                                                    <a href=""><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
+                                                    <a href=""><img class="lazyload"
+                                                            src="{{ asset('storage/' . $post->image) }}"></a>
                                                 </div>
                                                 <h5 class="sec-two-title">
                                                     <a href=" ">{{ $new->title }}</a>
@@ -400,40 +403,44 @@
                 <div class="col-lg-8 col-md-8">
 
                     <h2 class="themesBazar_cat07"> <a href=" "> <i class="las la-align-justify"></i>
-                           {{ $skip_cat_0->category_name }}</a> </h2>
+                            {{ $skip_cat_0->category_name }}</a> </h2>
 
                     <div class="row">
-                        @foreach($skip_news_0 as $item) 
-                         @if($loop->index < 1)
-                        <div class="col-lg-6 col-md-6">
-                            <div class="secThree-bg">
-                                <div class="sec-theee-image">
-                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
+                        @foreach ($skip_news_0 as $item)
+                            @if ($loop->index < 1)
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="secThree-bg">
+                                        <div class="sec-theee-image">
+                                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                                    src="{{ asset('storage/' . $post->image) }}"></a>
+                                        </div>
+                                        <h4 class="secThree-title">
+                                            <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                        </h4>
+                                    </div>
+
                                 </div>
-                                <h4 class="secThree-title">
-                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                </h4>
-                            </div>
-                           
-                        </div>
-                        @endif
-                         @endforeach
-                          
+                            @endif
+                        @endforeach
+
                         <div class="col-lg-6 col-md-6">
                             <div class="bg2">
-                                @foreach($skip_news_0 as $item) 
-                                 @if($loop->index > 0) 
-                                <div class="secThree-smallItem">
-                                    <div class="secThree-smallImg">
-                                        <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                        <a href="{{ route('posts.details', $item->slug) }}" class="small-icon3"><i class="la la-play"></i></a>
-                                        <h5 class="secOne_smallTitle">
-                                            <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                        </h5>
-                                    </div>
-                                </div>
-                                @endif
-                                 @endforeach
+                                @foreach ($skip_news_0 as $item)
+                                    @if ($loop->index > 0)
+                                        <div class="secThree-smallItem">
+                                            <div class="secThree-smallImg">
+                                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                                        src="{{ asset('storage/' . $post->image) }}"></a>
+                                                <a href="{{ route('posts.details', $item->slug) }}"
+                                                    class="small-icon3"><i class="la la-play"></i></a>
+                                                <h5 class="secOne_smallTitle">
+                                                    <a
+                                                        href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
                             </div>
                         </div>
                     </div>
@@ -482,7 +489,7 @@
                 <div class="col-lg-12 col-md-12">
 
                     <h2 class="themesBazar_cat04"> <a href=""> <i class="las la-align-justify"></i>
-                             {{ $skip_cat_2->category_name }} </a> </h2>
+                            {{ $skip_cat_2->category_name }} </a> </h2>
 
                     <div class="secFour-slider owl-carousel owl-loaded owl-drag">
 
@@ -496,21 +503,22 @@
                         <div class="owl-stage-outer">
                             <div class="owl-stage"
                                 style="transform: translate3d(-3294px, 0px, 0px); transition: all 1s ease 0s; width: 4792px;">
-                                 @foreach($skip_news_2 as $item) 
-                                <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
-                                    <div class="secFour-wrpp ">
-                                        <div class="secFour-image">
-                                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                            <h5 class="secFour-title">
-                                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                            </h5>
+                                @foreach ($skip_news_2 as $item)
+                                    <div class="owl-item cloned" style="width: 289.5px; margin-right: 10px;">
+                                        <div class="secFour-wrpp ">
+                                            <div class="secFour-image">
+                                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                                        src="{{ asset('storage/' . $post->image) }}"></a>
+                                                <h5 class="secFour-title">
+                                                    <a
+                                                        href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                                </h5>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                               
                                 @endforeach
-                                
-                               
+
+
                             </div>
                         </div>
                         <div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev"><i
@@ -550,90 +558,97 @@
             <div class="row">
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=""> {{ $skip_cat_3->category_name }}  </a> <span> <a href=" "> More <i
-                                    class="las la-arrow-circle-right"></i> </a></span>
+                    <h2 class="themesBazar_cat01"> <a href=""> {{ $skip_cat_3->category_name }} </a> <span> <a
+                                href=" "> More <i class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
-                         @foreach($skip_news_3 as $item) 
-                          @if($loop->index < 1)
-                        <div class="secFive-image">
-                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                            <div class="secFive-title">
-                                <a href=" ">{{ $item->title }}</a>
+                        @foreach ($skip_news_3 as $item)
+                            @if ($loop->index < 1)
+                                <div class="secFive-image">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <div class="secFive-title">
+                                        <a href=" ">{{ $item->title }}</a>
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                        @foreach ($skip_news_3 as $item)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <h5 class="secFive_title2">
+                                        <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                    </h5>
+                                </div>
                             </div>
-                        </div>
-                        @endif
-                         @endforeach
-                        @foreach($skip_news_3 as $item) 
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                <h5 class="secFive_title2">
-                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                </h5>
-                            </div>
-                        </div>
                         @endforeach
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=" ">  {{ $skip_cat_4->category_name }} </a> <span> <a href=" ">More
+                    <h2 class="themesBazar_cat01"> <a href=" "> {{ $skip_cat_4->category_name }} </a> <span> <a
+                                href=" ">More
                                 <i class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
-                        @foreach($skip_news_4 as $item) 
-                         @if($loop->index < 1)
-                        <div class="secFive-image">
-                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                            <div class="secFive-title">
-                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                        @foreach ($skip_news_4 as $item)
+                            @if ($loop->index < 1)
+                                <div class="secFive-image">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <div class="secFive-title">
+                                        <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                        @foreach ($skip_news_4 as $item)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <h5 class="secFive_title2">
+                                        <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                    </h5>
+                                </div>
                             </div>
-                        </div>
-                        @endif
-                         @endforeach
-                          @foreach($skip_news_4 as $item) 
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                <h5 class="secFive_title2">
-                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                </h5>
-                            </div>
-                        </div>
-                         @endforeach
-                       
+                        @endforeach
+
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
 
-                    <h2 class="themesBazar_cat01"> <a href=" "> {{ $skip_cat_5->category_name }} </a> <span> <a href=" "> More <i
-                                    class="las la-arrow-circle-right"></i> </a></span>
+                    <h2 class="themesBazar_cat01"> <a href=" "> {{ $skip_cat_5->category_name }} </a> <span> <a
+                                href=" "> More <i class="las la-arrow-circle-right"></i> </a></span>
                     </h2>
 
                     <div class="white-bg">
-                        @foreach($skip_news_5 as $item) 
-                         @if($loop->index < 1)
-                        <div class="secFive-image">
-                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                            <div class="secFive-title">
-                                <a href=" ">{{ $item->title }}</a>
+                        @foreach ($skip_news_5 as $item)
+                            @if ($loop->index < 1)
+                                <div class="secFive-image">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <div class="secFive-title">
+                                        <a href=" ">{{ $item->title }}</a>
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                        @foreach ($skip_news_5 as $item)
+                            <div class="secFive-smallItem">
+                                <div class="secFive-smallImg">
+                                    <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                            src="{{ asset('storage/' . $post->image) }}"></a>
+                                    <h5 class="secFive_title2">
+                                        <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                    </h5>
+                                </div>
                             </div>
-                        </div>
-                        @endif
-                         @endforeach
-                        @foreach($skip_news_5 as $item) 
-                        <div class="secFive-smallItem">
-                            <div class="secFive-smallImg">
-                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                <h5 class="secFive_title2">
-                                    <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                </h5>
-                            </div>
-                        </div>
-                         @endforeach
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -670,38 +685,42 @@
             <div class="secSecven-color">
                 <div class="row">
                     <div class="col-lg-5 col-md-5">
-                         @foreach($skip_news_8 as $item)
-                          @if($loop->index < 1)
-                        <div class="black-bg">
-                            <div class="secSeven-image">
-                                <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                <a href="{{ route('posts.details', $item->slug) }}" class="video-icon6"><i class="la la-play"></i></a>
-                            </div>
-                            <h6 class="secSeven-title">
-                                <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                            </h6>
-                            <div class="secSeven-details">
-                               {{ $item->details }}<a
-                                    href="{{ route('posts.details', $item->slug) }}"> More..</a>
-                            </div>
-                        </div>
-                        @endif
+                        @foreach ($skip_news_8 as $item)
+                            @if ($loop->index < 1)
+                                <div class="black-bg">
+                                    <div class="secSeven-image">
+                                        <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                                src="{{ asset('storage/' . $post->image) }}"></a>
+                                        <a href="{{ route('posts.details', $item->slug) }}" class="video-icon6"><i
+                                                class="la la-play"></i></a>
+                                    </div>
+                                    <h6 class="secSeven-title">
+                                        <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                    </h6>
+                                    <div class="secSeven-details">
+                                        {{ $item->details }}<a href="{{ route('posts.details', $item->slug) }}">
+                                            More..</a>
+                                    </div>
+                                </div>
+                            @endif
                         @endforeach
                     </div>
                     <div class="col-lg-7 col-md-7">
                         <div class="row">
-                            @foreach($skip_news_8 as $item) 
-                            <div class="themesBazar-2 themesBazar-m2">
-                                <div class="secSeven-wrpp ">
-                                    <div class="secSeven-image2">
-                                        <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload" src="{{ asset('storage/' . $post->image) }}"></a>
-                                        <h5 class="secSeven-title2">
-                                            <a href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
-                                        </h5>
+                            @foreach ($skip_news_8 as $item)
+                                <div class="themesBazar-2 themesBazar-m2">
+                                    <div class="secSeven-wrpp ">
+                                        <div class="secSeven-image2">
+                                            <a href="{{ route('posts.details', $item->slug) }}"><img class="lazyload"
+                                                    src="{{ asset('storage/' . $post->image) }}"></a>
+                                            <h5 class="secSeven-title2">
+                                                <a
+                                                    href="{{ route('posts.details', $item->slug) }}">{{ $item->title }}</a>
+                                            </h5>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                           @endforeach
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -1053,12 +1072,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="owl-nav disabled"><button type="button" role="presentation"
-                                class="owl-prev"><span aria-label="Previous">‹</span></button><button type="button"
-                                role="presentation" class="owl-next"><span aria-label="Next">›</span></button></div>
-                        <div class="owl-dots"><button role="button"
-                                class="owl-dot active"><span></span></button><button role="button"
-                                class="owl-dot"><span></span></button><button role="button"
+                        <div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev"><span
+                                    aria-label="Previous">‹</span></button><button type="button" role="presentation"
+                                class="owl-next"><span aria-label="Next">›</span></button></div>
+                        <div class="owl-dots"><button role="button" class="owl-dot active"><span></span></button><button
+                                role="button" class="owl-dot"><span></span></button><button role="button"
                                 class="owl-dot"><span></span></button><button role="button"
                                 class="owl-dot"><span></span></button><button role="button"
                                 class="owl-dot"><span></span></button><button role="button"
