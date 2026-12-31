@@ -80,7 +80,7 @@
 
                     <h3 class="single-social-title">
                         Share News </h3>
-                    {{-- <div class="single-page-social">
+                    <div class="single-page-social">
                         <a href=" " target="_blank" title="Facebook"><i class="lab la-facebook-f"></i></a><a
                             href=" " target="_blank"><i class="lab la-twitter"></i></a><a href=" "
                             target="_blank"><i class="lab la-linkedin-in"></i></a><a href=" " target="_blank"><i
@@ -93,49 +93,8 @@
                                 }
                             </script>
                         </a>
-                    </div> --}}
-
-                    @php
-    $shareUrl = urlencode(url()->current());
-    $shareTitle = urlencode($posts->title ?? '');
-    $shareImage = urlencode(asset($posts->image ?? ''));
-@endphp
-
-<h3 class="single-social-title">
-    Share News
-</h3>
-<div class="single-page-social">
-    <!-- Facebook -->
-    <a href="https://facebook.com{{ $shareUrl }}" target="_blank" rel="noopener noreferrer" title="Facebook">
-        <i class="lab la-facebook-f"></i>
-    </a>
-
-    <!-- Twitter / X -->
-    <a href="https://twitter.com{{ $shareUrl }}&text={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Twitter">
-        <i class="lab la-twitter"></i>
-    </a>
-
-    <!-- LinkedIn -->
-    <a href="https://linkedin.com{{ $shareUrl }}" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-        <i class="lab la-linkedin-in"></i>
-    </a>
-
-    <!-- Digg -->
-    <a href="https://digg.com{{ $shareUrl }}&title={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Digg">
-        <i class="lab la-digg"></i>
-    </a>
-
-    <!-- Pinterest -->
-    <a href="https://pinterest.com{{ $shareUrl }}&media={{ $shareImage }}&description={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" title="Pinterest">
-        <i class="lab la-pinterest-p"></i>
-    </a>
-
-    <!-- Print -->
-    <a href="#" onclick="window.print(); return false;" title="Print">
-        <i class="las la-print"></i>
-    </a>
-</div>
-
+                    </div>
+                    
 
                    
                         @foreach ($reviews as $review)
